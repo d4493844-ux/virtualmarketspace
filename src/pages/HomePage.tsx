@@ -1,92 +1,135 @@
 import { useState } from 'react';
-import VideoFeed from '../components/VideoFeed';
-import BottomNav from '../components/BottomNav';
+import { useNavigate } from 'react-router-dom';
+import { MapPin, Pause, Play } from 'lucide-react';
+import FloorShell, { useIsDesktop } from '../components/floor/FloorShell';
+import { Hero, Masonry, PlayingNext, PauseButton } from '../components/floor/FloorCards';
+import { useFloorFeed } from '../hooks/useFloorFeed';
+import { useLocationCtx, Radius } from '../contexts/LocationContext';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 
 export default function HomePage() {
-  const [feedMode, setFeedMode] = useState<'following' | 'for-you'>('for-you');
+  const desktop = useIsDesktop();
+  const wide = useMediaQuery('(min-width: 1400px)');
+  const nav = useNavigate();
+  const { nearby, others, stalls, loading } = useFloorFeed();
+  const { radius, setRadius, coords, status, request } = useLocationCtx();
+  const [paused, setPaused] = useState(false);
+
+  const all = [...nearby, ...others];
+  const upNext = all.slice(1, 5);
+  const heroPosts = nearby.length ? nearby : others;
+  const columns = desktop ? (wide ? 3 : 2) : 2;
+  const radii: Radius[] = [1, 3, 5];
+  const onPick = (p: { id: string }) => nav(`/video/${p.id}`);
+
+  const radiusRow = (
+    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+      {radii.map((r) => (
+        <button key={r} className={`mf-pill ${radius === r ? 'on' : ''}`} onClick={() => setRadius(r)}>{r} km</button>
+      ))}
+      <PauseButton paused={paused} onToggle={() => setPaused((v) => !v)} />
+    </div>
+  );
+
+  const locationNudge = !coords && (
+    <div className="mf-card" style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 16px' }}>
+      <MapPin size={18} color="#f5a524" />
+      <div style={{ flex: 1, fontSize: 13.5 }}>
+        {status === 'denied' ? 'Location is blocked, so sellers cannot be sorted by distance.' : 'Share your location to see the nearest sellers first.'}
+      </div>
+      <button className="mf-btn amber" style={{ padding: '8px 14px' }} onClick={request}>Share</button>
+    </div>
+  );
+
+  const empty = !loading && all.length === 0;
 
   return (
-    <div className="h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-primary)' }}>
+    <FloorShell>
+      {desktop ? (
+        <>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 18 }}>
+            <span className="mf-live" />
+            <div>
+              <div style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-.02em' }}>The Market Floor</div>
+              <div className="mf-muted" style={{ fontSize: 13 }}>
+                {coords ? `${stalls} stall${stalls === 1 ? '' : 's'} posting within ${radius} km` : 'Share your location to see what is near you'}
+              </div>
+            </div>
+            <div style={{ marginLeft: 'auto' }}>{radiusRow}</div>
+          </div>
+          {locationNudge}
+          {empty ? <EmptyFloor /> : (
+            <>
+              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 250px', gap: 18, alignItems: 'start' }}>
+                <Hero posts={heroPosts} mobile={false} paused={paused} />
+                <div>
+                  <div className="mf-label" style={{ margin: '4px 0 8px 8px' }}>Playing next</div>
+                  <PlayingNext posts={upNext} horizontal={false} onPick={onPick} />
+                </div>
+              </div>
+              <Section title="Fresh on the floor" sub="Everything plays as you scroll, nearest first" />
+              <Masonry posts={nearby.length ? nearby : others} columns={columns} paused={paused} />
+              {nearby.length > 0 && others.length > 0 && (
+                <>
+                  <Section title={`Beyond ${radius} km`} sub="More from across VMS" />
+                  <Masonry posts={others} columns={columns} paused={paused} />
+                </>
+              )}
+            </>
+          )}
+        </>
+      ) : (
+        <>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '4px 0 12px', overflowX: 'auto' }}>
+            {radii.map((r) => (
+              <button key={r} className={`mf-pill ${radius === r ? 'on' : ''}`} onClick={() => setRadius(r)} style={{ flexShrink: 0 }}>{r} km</button>
+            ))}
+            <button className="mf-pill" onClick={() => setPaused((v) => !v)} style={{ flexShrink: 0, display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+              {paused ? <Play size={12} /> : <Pause size={12} />} {paused ? 'Play' : 'Pause'}
+            </button>
+          </div>
+          {locationNudge}
+          {empty ? <EmptyFloor /> : (
+            <>
+              <Hero posts={heroPosts} mobile paused={paused} />
+              <div className="mf-label" style={{ margin: '18px 2px 10px' }}>Playing next</div>
+              <PlayingNext posts={upNext} horizontal onPick={onPick} />
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', margin: '22px 2px 12px' }}>
+                <div style={{ fontSize: 19, fontWeight: 700 }}>Fresh on the floor</div>
+                <div className="mf-muted" style={{ fontSize: 12.5 }}>{(nearby.length || all.length)} post{(nearby.length || all.length) === 1 ? '' : 's'} {nearby.length ? 'nearby' : 'on VMS'}</div>
+              </div>
+              <Masonry posts={nearby.length ? nearby : others} columns={2} paused={paused} />
+              {nearby.length > 0 && others.length > 0 && (
+                <>
+                  <div style={{ fontSize: 16, fontWeight: 700, margin: '24px 2px 12px' }}>Beyond {radius} km</div>
+                  <Masonry posts={others} columns={2} paused={paused} />
+                </>
+              )}
+            </>
+          )}
+        </>
+      )}
+      {loading && <div className="mf-empty">Loading the floor...</div>}
+    </FloorShell>
+  );
+}
 
-      {/* Floating tab pill */}
-      <div style={{
-        position: 'fixed',
-        top: 16,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: 50,
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 4,
-        padding: '5px 6px',
-        borderRadius: 50,
-        background: 'rgba(0, 0, 0, 0.45)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        border: '1px solid rgba(255,255,255,0.12)',
-        boxShadow: '0 4px 24px rgba(0,0,0,0.25)',
-        whiteSpace: 'nowrap',        // ← prevents any wrapping on the container
-      }}>
-        <button
-          onClick={() => setFeedMode('following')}
-          style={{
-            padding: '7px 18px',
-            borderRadius: 50,
-            fontSize: 13,
-            fontWeight: 600,
-            border: 'none',
-            cursor: 'pointer',
-            transition: 'all 0.2s cubic-bezier(0.34,1.2,0.64,1)',
-            background: feedMode === 'following'
-              ? 'rgba(255,255,255,0.95)'
-              : 'transparent',
-            color: feedMode === 'following'
-              ? '#0f172a'
-              : 'rgba(255,255,255,0.75)',
-            boxShadow: feedMode === 'following'
-              ? '0 2px 8px rgba(0,0,0,0.2)'
-              : 'none',
-            letterSpacing: '0.01em',
-            whiteSpace: 'nowrap',    // ← key fix: keeps "Following" on one line
-            display: 'inline-block',
-          }}
-        >
-          Following
-        </button>
-        <button
-          onClick={() => setFeedMode('for-you')}
-          style={{
-            padding: '7px 18px',
-            borderRadius: 50,
-            fontSize: 13,
-            fontWeight: 600,
-            border: 'none',
-            cursor: 'pointer',
-            transition: 'all 0.2s cubic-bezier(0.34,1.2,0.64,1)',
-            background: feedMode === 'for-you'
-              ? 'rgba(255,255,255,0.95)'
-              : 'transparent',
-            color: feedMode === 'for-you'
-              ? '#0f172a'
-              : 'rgba(255,255,255,0.75)',
-            boxShadow: feedMode === 'for-you'
-              ? '0 2px 8px rgba(0,0,0,0.2)'
-              : 'none',
-            letterSpacing: '0.01em',
-            whiteSpace: 'nowrap',    // ← key fix: keeps "For You" on one line
-            display: 'inline-block',
-          }}
-        >
-          For You
-        </button>
-      </div>
+function Section({ title, sub }: { title: string; sub: string }) {
+  return (
+    <div style={{ margin: '28px 2px 14px' }}>
+      <div style={{ fontSize: 21, fontWeight: 700, letterSpacing: '-.01em' }}>{title}</div>
+      <div className="mf-muted" style={{ fontSize: 13 }}>{sub}</div>
+    </div>
+  );
+}
 
-      {/* Video feed — overflow:hidden is critical for snap scroll to work correctly */}
-      <div style={{ flex: 1, overflow: 'hidden', position: 'relative' }}>
-        <VideoFeed mode={feedMode} />
-      </div>
-
-      <BottomNav />
+function EmptyFloor() {
+  const nav = useNavigate();
+  return (
+    <div className="mf-empty">
+      <div style={{ fontSize: 18, fontWeight: 700, color: '#f5f5f4' }}>The floor is quiet</div>
+      <div style={{ marginTop: 6, fontSize: 14 }}>No sellers have posted yet. Be the first to put a stall on the floor.</div>
+      <button className="mf-btn amber" style={{ marginTop: 16 }} onClick={() => nav('/create')}>Post to the floor</button>
     </div>
   );
 }

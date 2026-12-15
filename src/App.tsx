@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { BasketProvider } from './contexts/BasketContext';
+import { LocationProvider } from './contexts/LocationContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { useState } from 'react';
 import SplashScreen from './components/SplashScreen';
@@ -7,6 +9,11 @@ import PWAInstallBanner from './components/PWAInstallBanner';
 
 import AuthPage from './pages/AuthPage';
 import HomePage from './pages/HomePage';
+import TagProductPage from './pages/TagProductPage';
+import AdminDeliveryZonesPage from './pages/AdminDeliveryZonesPage';
+import BasketPage from './pages/BasketPage';
+import NearbyPage from './pages/NearbyPage';
+import ReelsPage from './pages/ReelsPage';
 import ExplorePage from './pages/ExplorePage';
 import NotificationsPage from './pages/NotificationsPage';
 import ProfilePage from './pages/ProfilePage';
@@ -45,7 +52,6 @@ import DeliveryRequestPage from './pages/DeliveryRequestPage';
 import AvailableDeliveriesPage from './pages/AvailableDeliveriesPage';
 import RiderApplyPage from './pages/RiderApplyPage';
 import SupportAgentPage from './pages/SupportAgentPage';
-import SupportAgentPage from './pages/SupportAgentPage';
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -70,6 +76,8 @@ function App() {
       <BrowserRouter>
         <ThemeProvider>
           <AuthProvider>
+          <LocationProvider>
+          <BasketProvider>
             <PWAInstallBanner />
             <Routes>
               <Route path="/auth" element={<AuthPage />} />
@@ -123,9 +131,16 @@ function App() {
               <Route path="/delivery/request/:orderId" element={<PrivateRoute><DeliveryRequestPage /></PrivateRoute>} />
               <Route path="/support-agent" element={<SupportAgentPage />} />
               <Route path="/support-agent" element={<SupportAgentPage />} />
+              <Route path="/admin/delivery-zones" element={<PrivateRoute><AdminDeliveryZonesPage /></PrivateRoute>} />
+              <Route path="/nearby" element={<PrivateRoute><NearbyPage /></PrivateRoute>} />
+              <Route path="/basket" element={<PrivateRoute><BasketPage /></PrivateRoute>} />
+              <Route path="/reels" element={<PrivateRoute><ReelsPage /></PrivateRoute>} />
+              <Route path="/tag/:videoId" element={<PrivateRoute><TagProductPage /></PrivateRoute>} />
               
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
+          </BasketProvider>
+          </LocationProvider>
           </AuthProvider>
         </ThemeProvider>
       </BrowserRouter>
