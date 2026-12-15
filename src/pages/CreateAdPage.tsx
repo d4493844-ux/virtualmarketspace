@@ -258,7 +258,7 @@ export default function CreateAdPage() {
         {/* Targeting */}
         <div className="rounded-xl p-4" style={{ backgroundColor: 'var(--bg-secondary)' }}>
           <div className="flex items-center gap-2 mb-4">
-            <Target className="w-5 h-5" style={{ color: '#3b82f6' }} />
+            <Target className="w-5 h-5" style={{ color: '#f5a524' }} />
             <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>Target Audience</h3>
           </div>
 
@@ -338,7 +338,7 @@ export default function CreateAdPage() {
           onClick={handlePayment}
           disabled={loading || paymentLoading || !formData.product_id || !formData.title || !formData.budget}
           className="w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2"
-          style={{ backgroundColor: '#3b82f6', color: 'white', opacity: (loading || paymentLoading) ? 0.6 : 1 }}
+          style={{ backgroundColor: '#f5a524', color: '#1a1203', opacity: (loading || paymentLoading) ? 0.6 : 1 }}
         >
           {paymentLoading ? (
             <><Loader className="w-5 h-5 animate-spin" /> Processing Payment...</>

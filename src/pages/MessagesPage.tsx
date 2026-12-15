@@ -262,7 +262,7 @@ export default function MessagesPage() {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ fontWeight: 600, color: 'var(--text-primary)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {otherUser.display_name}
-                  {otherUser.is_verified && <span style={{ color: '#3b82f6', marginLeft: 4 }}>✓</span>}
+                  {otherUser.is_verified && <span style={{ color: '#f5a524', marginLeft: 4 }}>✓</span>}
                 </p>
                 <p style={{ fontSize: 12, color: 'var(--text-secondary)', margin: 0 }}>Active now</p>
               </div>
@@ -276,8 +276,8 @@ export default function MessagesPage() {
         {productContext && (
           <div style={{
             display: 'flex', alignItems: 'center', gap: 10, padding: '10px 16px',
-            backgroundColor: 'rgba(59,130,246,0.08)',
-            borderBottom: '1px solid rgba(59,130,246,0.2)',
+            backgroundColor: 'rgba(245,165,36,0.08)',
+            borderBottom: '1px solid rgba(245,165,36,0.2)',
             flexShrink: 0,
           }}>
             <div style={{
@@ -290,7 +290,7 @@ export default function MessagesPage() {
               }
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={{ fontSize: 11, color: '#3b82f6', fontWeight: 600, margin: '0 0 1px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <p style={{ fontSize: 11, color: '#f5a524', fontWeight: 600, margin: '0 0 1px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 💬 Chatting about
               </p>
               <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -303,7 +303,7 @@ export default function MessagesPage() {
             <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
               <button
                 onClick={() => navigate(`/product/${productContext.id}`)}
-                style={{ padding: '5px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700, backgroundColor: '#3b82f6', color: 'white', border: 'none', cursor: 'pointer' }}
+                style={{ padding: '5px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700, backgroundColor: '#f5a524', color: '#1a1203', border: 'none', cursor: 'pointer' }}
               >
                 View
               </button>
@@ -355,12 +355,12 @@ export default function MessagesPage() {
                       borderRadius: isMine ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
                       // Offer messages get a distinct teal style
                       backgroundColor: isOffer
-                        ? (isMine ? 'rgba(16,185,129,0.12)' : 'rgba(16,185,129,0.08)')
+                        ? (isMine ? 'rgba(45,212,191,0.12)' : 'rgba(45,212,191,0.08)')
                         : isMine ? 'var(--text-primary)' : 'var(--bg-secondary)',
                       color: isOffer
-                        ? '#065f46'
+                        ? '#2dd4bf'
                         : isMine ? 'var(--bg-primary)' : 'var(--text-primary)',
-                      border: isOffer ? '1px solid rgba(16,185,129,0.3)' : 'none',
+                      border: isOffer ? '1px solid rgba(45,212,191,0.3)' : 'none',
                     }}>
                       {msg.content}
                     </div>
@@ -415,7 +415,7 @@ export default function MessagesPage() {
             disabled={!newMessage.trim()}
             style={{
               width: 42, height: 42, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-              backgroundColor: 'var(--text-primary)', border: 'none', cursor: newMessage.trim() ? 'pointer' : 'not-allowed',
+              backgroundColor: '#f5a524', border: 'none', cursor: newMessage.trim() ? 'pointer' : 'not-allowed',
               opacity: newMessage.trim() ? 1 : 0.4, flexShrink: 0,
             }}
           >
@@ -488,7 +488,7 @@ export default function MessagesPage() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 2 }}>
                   <span style={{ fontWeight: 600, fontSize: 14, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {conv.otherUser.display_name}
-                    {conv.otherUser.is_verified && <span style={{ color: '#3b82f6', marginLeft: 4, fontSize: 12 }}>✓</span>}
+                    {conv.otherUser.is_verified && <span style={{ color: '#f5a524', marginLeft: 4, fontSize: 12 }}>✓</span>}
                   </span>
                   {conv.lastMessage && (
                     <span style={{ fontSize: 11, color: 'var(--text-secondary)', flexShrink: 0, marginLeft: 8 }}>

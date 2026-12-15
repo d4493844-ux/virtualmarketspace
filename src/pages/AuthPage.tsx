@@ -187,19 +187,19 @@ export default function AuthPage() {
                         </div>
                         {accountType === type && (
                           <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'var(--bg-primary)' }}>
-                            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: 'var(--text-primary)' }} />
+                            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#f5a524' }} />
                           </div>
                         )}
                       </button>
                     ))}
                   </div>
                   {accountType === 'rider' && (
-                    <p className="text-xs mt-2 px-1" style={{ color: '#f59e0b' }}>
+                    <p className="text-xs mt-2 px-1" style={{ color: '#f5a524' }}>
                       ⚡ Rider applications are reviewed by our team. You'll be notified once approved.
                     </p>
                   )}
                   {accountType === 'seller' && (
-                    <p className="text-xs mt-2 px-1" style={{ color: '#22c55e' }}>
+                    <p className="text-xs mt-2 px-1" style={{ color: '#2dd4bf' }}>
                       ✓ Seller access is granted immediately. Complete verification to get the badge.
                     </p>
                   )}
@@ -267,7 +267,7 @@ export default function AuthPage() {
             </div>
 
             {error && (
-              <div className="text-sm p-3 rounded-xl" style={{ backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca' }}>
+              <div className="text-sm p-3 rounded-xl" style={{ backgroundColor: '#fef2f2', color: '#f87171', border: '1px solid #fecaca' }}>
                 {error}
               </div>
             )}
@@ -277,7 +277,7 @@ export default function AuthPage() {
               disabled={loading}
               className="w-full py-3.5 rounded-xl font-bold text-sm transition-all disabled:opacity-50 mt-2"
               style={{
-                backgroundColor: 'var(--text-primary)',
+                backgroundColor: '#f5a524',
                 color: 'var(--bg-primary)',
               }}
             >

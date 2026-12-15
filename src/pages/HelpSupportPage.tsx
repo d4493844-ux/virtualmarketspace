@@ -317,10 +317,10 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
   };
 
   const getStatusBadge = () => {
-    if (session?.status === 'waiting') return { label: 'Waiting for agent...', color: '#f59e0b', pulse: true };
-    if (session?.status === 'active') return { label: 'Agent connected', color: '#10b981', pulse: false };
-    if (session?.status === 'resolved') return { label: 'Resolved', color: '#6366f1', pulse: false };
-    return { label: 'VMS Support Bot', color: '#3b82f6', pulse: false };
+    if (session?.status === 'waiting') return { label: 'Waiting for agent...', color: '#f5a524', pulse: true };
+    if (session?.status === 'active') return { label: 'Agent connected', color: '#2dd4bf', pulse: false };
+    if (session?.status === 'resolved') return { label: 'Resolved', color: '#f5a524', pulse: false };
+    return { label: 'VMS Support Bot', color: '#f5a524', pulse: false };
   };
 
   const status = getStatusBadge();
@@ -334,9 +334,9 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
       {/* Header */}
       <div style={{
         padding: '16px 20px',
-        background: 'linear-gradient(135deg, #1d4ed8, #3b82f6)',
+        background: 'linear-gradient(135deg, #d98a0b, #f5a524)',
         display: 'flex', alignItems: 'center', gap: 12,
-        boxShadow: '0 2px 16px rgba(59,130,246,0.3)',
+        boxShadow: '0 2px 16px rgba(245,165,36,0.3)',
       }}>
         <button onClick={onClose} style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.15)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}>
           <ArrowLeft size={18} color="white" />
@@ -364,7 +364,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
       <div style={{ flex: 1, overflowY: 'auto', padding: '16px 16px 8px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         {initializing ? (
           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flex: 1 }}>
-            <Loader size={24} color="#3b82f6" style={{ animation: 'spin 1s linear infinite' }} />
+            <Loader size={24} color="#f5a524" style={{ animation: 'spin 1s linear infinite' }} />
           </div>
         ) : (
           <>
@@ -377,7 +377,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
                 {msg.sender_type !== 'user' && msg.sender_type !== 'system' && (
                   <div style={{
                     width: 30, height: 30, borderRadius: '50%', flexShrink: 0,
-                    background: msg.sender_type === 'bot' ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : 'linear-gradient(135deg, #10b981, #059669)',
+                    background: msg.sender_type === 'bot' ? 'linear-gradient(135deg, #f5a524, #d98a0b)' : 'linear-gradient(135deg, #2dd4bf, #14b8a6)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
                     {msg.sender_type === 'bot' ? <Bot size={14} color="white" /> : <User size={14} color="white" />}
@@ -387,8 +387,8 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
                 {msg.sender_type === 'system' ? (
                   <div style={{
                     width: '100%', textAlign: 'center', padding: '8px 16px',
-                    background: 'rgba(59,130,246,0.08)', borderRadius: 12,
-                    fontSize: 12, color: '#3b82f6', fontWeight: 500,
+                    background: 'rgba(245,165,36,0.08)', borderRadius: 12,
+                    fontSize: 12, color: '#f5a524', fontWeight: 500,
                   }}>
                     {renderContent(msg.content)}
                   </div>
@@ -398,7 +398,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
                     padding: '10px 14px',
                     borderRadius: msg.sender_type === 'user' ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
                     background: msg.sender_type === 'user'
-                      ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)'
+                      ? 'linear-gradient(135deg, #f5a524, #d98a0b)'
                       : 'var(--bg-secondary)',
                     color: msg.sender_type === 'user' ? 'white' : 'var(--text-primary)',
                     fontSize: 14, lineHeight: 1.5,
@@ -419,14 +419,14 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
             ))}
             {botTyping && (
               <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8 }}>
-                <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'linear-gradient(135deg, #f5a524, #d98a0b)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Bot size={14} color="white" />
                 </div>
                 <div style={{ padding: '12px 16px', borderRadius: '18px 18px 18px 4px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', display: 'flex', gap: 4, alignItems: 'center' }}>
                   {[0, 1, 2].map(i => (
                     <div key={i} style={{
                       width: 7, height: 7, borderRadius: '50%',
-                      background: '#3b82f6',
+                      background: '#f5a524',
                       animation: `bounce 1.2s ${i * 0.2}s infinite`,
                     }} />
                   ))}
@@ -443,7 +443,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
         <div style={{ padding: '0 16px 8px', display: 'flex', gap: 8, overflowX: 'auto' }}>
           {['How to sell?', 'Payment issue', 'Track order', 'Talk to agent'].map(q => (
             <button key={q} onClick={() => { setInput(q); setTimeout(() => sendMessage(), 50); }}
-              style={{ padding: '6px 14px', borderRadius: 50, fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', border: '1.5px solid var(--brand, #3b82f6)', background: 'transparent', color: '#3b82f6', cursor: 'pointer', flexShrink: 0 }}>
+              style={{ padding: '6px 14px', borderRadius: 50, fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', border: '1.5px solid var(--brand, #f5a524)', background: 'transparent', color: '#f5a524', cursor: 'pointer', flexShrink: 0 }}>
               {q}
             </button>
           ))}
@@ -461,9 +461,9 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
           {/* FIX: Show cancel banner when waiting so user is never stuck */}
           {session?.status === 'waiting' && (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', borderRadius: 12, backgroundColor: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)' }}>
-              <p style={{ fontSize: 12, color: '#92400e', margin: 0 }}>⏳ Waiting for an agent… Type "cancel" to go back to bot</p>
+              <p style={{ fontSize: 12, color: '#f5a524', margin: 0 }}>⏳ Waiting for an agent… Type "cancel" to go back to bot</p>
               <button onClick={cancelEscalation}
-                style={{ padding: '4px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700, backgroundColor: 'rgba(245,158,11,0.15)', color: '#92400e', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
+                style={{ padding: '4px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700, backgroundColor: 'rgba(245,158,11,0.15)', color: '#f5a524', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
                 Cancel
               </button>
             </div>
@@ -487,10 +487,10 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
               disabled={!input.trim() || loading}
               style={{
                 width: 44, height: 44, borderRadius: '50%',
-                background: input.trim() ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : 'var(--bg-tertiary)',
+                background: input.trim() ? 'linear-gradient(135deg, #f5a524, #d98a0b)' : 'var(--bg-tertiary)',
                 border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 cursor: input.trim() ? 'pointer' : 'not-allowed',
-                boxShadow: input.trim() ? '0 4px 12px rgba(59,130,246,0.4)' : 'none',
+                boxShadow: input.trim() ? '0 4px 12px rgba(245,165,36,0.4)' : 'none',
                 transition: 'all 0.2s',
                 flexShrink: 0,
               }}
@@ -503,10 +503,10 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
 
       {(session?.status === 'resolved' || session?.status === 'closed') && (
         <div style={{ padding: '16px 20px 24px', textAlign: 'center', borderTop: '1px solid var(--border-color)' }}>
-          <CheckCircle size={24} color="#10b981" style={{ margin: '0 auto 8px' }} />
+          <CheckCircle size={24} color="#2dd4bf" style={{ margin: '0 auto 8px' }} />
           <p style={{ color: 'var(--text-primary)', fontWeight: 600, margin: '0 0 4px' }}>Session Resolved</p>
           <p style={{ color: 'var(--text-secondary)', fontSize: 13, margin: '0 0 12px' }}>Hope we were helpful! 😊</p>
-          <button onClick={onClose} style={{ padding: '10px 24px', borderRadius: 50, background: '#3b82f6', color: 'white', border: 'none', fontWeight: 600, cursor: 'pointer' }}>
+          <button onClick={onClose} style={{ padding: '10px 24px', borderRadius: 50, background: '#f5a524', color: '#1a1203', border: 'none', fontWeight: 600, cursor: 'pointer' }}>
             Close Chat
           </button>
         </div>
@@ -560,8 +560,8 @@ export default function HelpSupportPage() {
           onClick={() => setShowChat(true)}
           style={{
             borderRadius: 24, padding: 20, textAlign: 'left', width: '100%', cursor: 'pointer',
-            background: 'linear-gradient(135deg, #1e3a8a, #1d4ed8, #3b82f6)',
-            border: 'none', boxShadow: '0 8px 32px rgba(59,130,246,0.35)',
+            background: 'linear-gradient(135deg, #f5a524, #d98a0b, #f5a524)',
+            border: 'none', boxShadow: '0 8px 32px rgba(245,165,36,0.35)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12 }}>
@@ -589,25 +589,25 @@ export default function HelpSupportPage() {
           <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--text-tertiary)', padding: '14px 20px 8px', textTransform: 'uppercase', margin: 0 }}>Other Ways to Reach Us</p>
 
           <a href="mailto:support@virtualmarketspace.com" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 20px', borderTop: '1px solid var(--border-color)', textDecoration: 'none', transition: 'background 0.15s' }}>
-            <div style={{ width: 40, height: 40, borderRadius: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)', flexShrink: 0 }}>
+            <div style={{ width: 40, height: 40, borderRadius: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #f5a524, #d98a0b)', flexShrink: 0 }}>
               <Mail size={18} color="white" />
             </div>
             <div style={{ flex: 1 }}>
               <p style={{ fontWeight: 600, fontSize: 14, color: 'var(--text-primary)', margin: 0 }}>Email Support</p>
-              <p style={{ fontSize: 12, color: '#3b82f6', margin: '2px 0 0' }}>support@virtualmarketspace.com</p>
+              <p style={{ fontSize: 12, color: '#f5a524', margin: '2px 0 0' }}>support@virtualmarketspace.com</p>
             </div>
             <ChevronRight size={16} color="var(--text-tertiary)" />
           </a>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 20px', borderTop: '1px solid var(--border-color)' }}>
-            <div style={{ width: 40, height: 40, borderRadius: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #10b981, #059669)', flexShrink: 0 }}>
+            <div style={{ width: 40, height: 40, borderRadius: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #2dd4bf, #14b8a6)', flexShrink: 0 }}>
               <Phone size={18} color="white" />
             </div>
             <div style={{ flex: 1 }}>
               <p style={{ fontWeight: 600, fontSize: 14, color: 'var(--text-primary)', margin: 0 }}>Phone Support</p>
               <p style={{ fontSize: 12, color: 'var(--text-secondary)', margin: '2px 0 0' }}>Mon–Sat, 8am–8pm WAT</p>
             </div>
-            <span style={{ fontSize: 11, fontWeight: 600, padding: '4px 10px', borderRadius: 20, background: 'rgba(16,185,129,0.1)', color: '#059669' }}>Coming Soon</span>
+            <span style={{ fontSize: 11, fontWeight: 600, padding: '4px 10px', borderRadius: 20, background: 'rgba(45,212,191,0.1)', color: '#14b8a6' }}>Coming Soon</span>
           </div>
         </div>
 
@@ -621,7 +621,7 @@ export default function HelpSupportPage() {
                   onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
                   style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 14, padding: '16px 20px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}
                 >
-                  <HelpCircle size={18} style={{ color: '#3b82f6', flexShrink: 0 }} />
+                  <HelpCircle size={18} style={{ color: '#f5a524', flexShrink: 0 }} />
                   <p style={{ flex: 1, fontWeight: 600, fontSize: 14, color: 'var(--text-primary)', margin: 0 }}>{faq.q}</p>
                   <ChevronRight size={16} style={{ color: 'var(--text-tertiary)', transform: expandedFaq === index ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s', flexShrink: 0 }} />
                 </button>
@@ -638,7 +638,7 @@ export default function HelpSupportPage() {
         {/* Footer */}
         <div style={{ textAlign: 'center', padding: '8px 0 16px' }}>
           <p style={{ fontSize: 12, color: 'var(--text-tertiary)', margin: 0 }}>
-            VMS Support · <a href="mailto:support@virtualmarketspace.com" style={{ color: '#3b82f6', textDecoration: 'none' }}>support@virtualmarketspace.com</a>
+            VMS Support · <a href="mailto:support@virtualmarketspace.com" style={{ color: '#f5a524', textDecoration: 'none' }}>support@virtualmarketspace.com</a>
           </p>
         </div>
       </div>

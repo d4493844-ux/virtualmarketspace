@@ -89,7 +89,7 @@ export default function DeliveryTrackingPage() {
     }
     if (markerRef.current) markerRef.current.remove();
     const riderIcon = L.divIcon({
-      html: `<div style="background:#3b82f6;width:36px;height:36px;border-radius:50%;border:3px solid white;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.3)">🛵</div>`,
+      html: `<div style="background:#f5a524;width:36px;height:36px;border-radius:50%;border:3px solid white;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.3)">🛵</div>`,
       className: '', iconSize: [36, 36], iconAnchor: [18, 18]
     });
     markerRef.current = L.marker([lat, lng], { icon: riderIcon })
@@ -102,14 +102,14 @@ export default function DeliveryTrackingPage() {
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <div className="w-8 h-8 border-2 rounded-full animate-spin" style={{ borderColor: 'var(--border-color)', borderTopColor: '#3b82f6' }} />
+      <div className="w-8 h-8 border-2 rounded-full animate-spin" style={{ borderColor: 'var(--border-color)', borderTopColor: '#f5a524' }} />
     </div>
   );
 
   if (!order) return (
     <div className="min-h-screen flex flex-col items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
       <p style={{ color: 'var(--text-primary)' }}>Order not found</p>
-      <button onClick={() => navigate(-1)} className="mt-4 px-6 py-2 rounded-full text-white" style={{ backgroundColor: '#3b82f6' }}>Go Back</button>
+      <button onClick={() => navigate(-1)} className="mt-4 px-6 py-2 rounded-full text-white" style={{ backgroundColor: '#f5a524' }}>Go Back</button>
     </div>
   );
 
@@ -141,8 +141,8 @@ export default function DeliveryTrackingPage() {
           </>
         ) : (
           <div className="h-full flex flex-col items-center justify-center gap-3">
-            <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(59,130,246,0.15)' }}>
-              <MapPin className="w-8 h-8" style={{ color: '#3b82f6' }} />
+            <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(245,165,36,0.15)' }}>
+              <MapPin className="w-8 h-8" style={{ color: '#f5a524' }} />
             </div>
             <p className="text-white/60 text-sm">
               {order.status === 'pending' || order.status === 'paid'
@@ -174,16 +174,16 @@ export default function DeliveryTrackingPage() {
                 <div key={step.key} className="flex items-center gap-3">
                   <div className="relative flex flex-col items-center">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                      style={{ backgroundColor: done ? '#3b82f6' : 'var(--bg-tertiary)', border: active ? '2px solid #60a5fa' : 'none' }}>
+                      style={{ backgroundColor: done ? '#f5a524' : 'var(--bg-tertiary)', border: active ? '2px solid #f5a524' : 'none' }}>
                       <Icon className="w-4 h-4" style={{ color: done ? 'white' : 'var(--text-tertiary)' }} />
                     </div>
                     {i < STATUS_STEPS.length - 1 && (
-                      <div className="w-0.5 h-4 mt-1" style={{ backgroundColor: i < currentStepIndex ? '#3b82f6' : 'var(--border-color)' }} />
+                      <div className="w-0.5 h-4 mt-1" style={{ backgroundColor: i < currentStepIndex ? '#f5a524' : 'var(--border-color)' }} />
                     )}
                   </div>
                   <div className="pb-3 flex-1">
                     <p className="text-sm font-semibold" style={{ color: done ? 'var(--text-primary)' : 'var(--text-tertiary)' }}>{step.label}</p>
-                    {active && <p className="text-xs" style={{ color: '#3b82f6' }}>Current status</p>}
+                    {active && <p className="text-xs" style={{ color: '#f5a524' }}>Current status</p>}
                   </div>
                 </div>
               );
@@ -192,7 +192,7 @@ export default function DeliveryTrackingPage() {
 
           {order.estimated_delivery && order.status !== 'delivered' && (
             <div className="mt-3 pt-3 flex items-center gap-2" style={{ borderTop: '1px solid var(--border-color)' }}>
-              <Clock className="w-4 h-4" style={{ color: '#f59e0b' }} />
+              <Clock className="w-4 h-4" style={{ color: '#f5a524' }} />
               <p className="text-sm" style={{ color: 'var(--text-primary)' }}>
                 Est. delivery: <span className="font-bold">{new Date(order.estimated_delivery).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' })}</span>
               </p>
@@ -211,11 +211,11 @@ export default function DeliveryTrackingPage() {
             </div>
             <div className="flex gap-2">
               {order.rider.phone && (
-                <a href={`tel:${order.rider.phone}`} className="w-9 h-9 rounded-full flex items-center justify-center" style={{ backgroundColor: '#22c55e20', color: '#22c55e' }}>
+                <a href={`tel:${order.rider.phone}`} className="w-9 h-9 rounded-full flex items-center justify-center" style={{ backgroundColor: '#2dd4bf20', color: '#2dd4bf' }}>
                   <Phone className="w-4 h-4" />
                 </a>
               )}
-              <button onClick={() => navigate(`/messages/${order.rider_id}`)} className="w-9 h-9 rounded-full flex items-center justify-center" style={{ backgroundColor: '#3b82f620', color: '#3b82f6' }}>
+              <button onClick={() => navigate(`/messages/${order.rider_id}`)} className="w-9 h-9 rounded-full flex items-center justify-center" style={{ backgroundColor: '#f5a52420', color: '#f5a524' }}>
                 <MessageCircle className="w-4 h-4" />
               </button>
             </div>
@@ -232,7 +232,7 @@ export default function DeliveryTrackingPage() {
               </div>
               <div>
                 <p className="font-medium text-sm" style={{ color: 'var(--text-primary)' }}>{order.product.title}</p>
-                <p className="text-sm font-bold" style={{ color: '#3b82f6' }}>₦{Number(order.total_amount).toLocaleString()}</p>
+                <p className="text-sm font-bold" style={{ color: '#f5a524' }}>₦{Number(order.total_amount).toLocaleString()}</p>
               </div>
             </div>
           )}

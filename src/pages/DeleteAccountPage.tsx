@@ -93,7 +93,7 @@ export default function DeleteAccountPage() {
           <button
             onClick={() => navigate('/settings')}
             className="text-sm font-medium"
-            style={{ color: '#3b82f6' }}
+            style={{ color: '#f5a524' }}
           >
             Cancel - Go Back to Settings
           </button>

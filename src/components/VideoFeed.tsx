@@ -241,7 +241,7 @@ export default function VideoFeed({ mode }: VideoFeedProps) {
           {mode === 'following' ? 'No posts from people you follow' : 'No posts yet'}
         </p>
         {mode === 'following' && (
-          <button onClick={() => navigate('/explore')} style={{ padding: '8px 24px', borderRadius: 50, backgroundColor: '#3b82f6', color: 'white', border: 'none', cursor: 'pointer', marginTop: 16 }}>
+          <button onClick={() => navigate('/explore')} style={{ padding: '8px 24px', borderRadius: 50, backgroundColor: '#f5a524', color: '#1a1203', border: 'none', cursor: 'pointer', marginTop: 16 }}>
             Explore Users
           </button>
         )}
@@ -318,7 +318,7 @@ export default function VideoFeed({ mode }: VideoFeedProps) {
               {/* Gradient ring — indicates this user has a status */}
               <div style={{
                 width: 52, height: 52, borderRadius: '50%', padding: 2,
-                background: 'linear-gradient(135deg, #f59e0b, #ef4444, #8b5cf6, #3b82f6)',
+                background: 'linear-gradient(135deg, #f5a524, #ef4444, #f5a524, #f5a524)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
                 <img
@@ -356,8 +356,8 @@ export default function VideoFeed({ mode }: VideoFeedProps) {
             {/* Bookmark */}
             <button onClick={() => handleBookmark(video)} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, background: 'none', border: 'none', cursor: 'pointer' }}>
               <Bookmark
-                style={{ width: 22, height: 22, filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))', color: bookmarkedVideos.has(video.id) ? '#f59e0b' : 'white' }}
-                fill={bookmarkedVideos.has(video.id) ? '#f59e0b' : 'none'}
+                style={{ width: 22, height: 22, filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))', color: bookmarkedVideos.has(video.id) ? '#f5a524' : 'white' }}
+                fill={bookmarkedVideos.has(video.id) ? '#f5a524' : 'none'}
               />
             </button>
 
@@ -378,7 +378,7 @@ export default function VideoFeed({ mode }: VideoFeedProps) {
             <button onClick={() => navigate(`/profile/${video.user_id}`)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, marginBottom: 4 }}>
               <p style={{ color: 'white', fontWeight: 700, fontSize: 15, textShadow: '0 1px 4px rgba(0,0,0,0.8)', margin: 0 }}>
                 @{video.user?.display_name}
-                {(video.user as any)?.is_verified && <span style={{ color: '#60a5fa', marginLeft: 4 }}>✓</span>}
+                {(video.user as any)?.is_verified && <span style={{ color: '#f5a524', marginLeft: 4 }}>✓</span>}
               </p>
             </button>
             <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: 13, margin: '0 0 6px', textShadow: '0 1px 4px rgba(0,0,0,0.8)', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
@@ -387,7 +387,7 @@ export default function VideoFeed({ mode }: VideoFeedProps) {
             {video.hashtags && video.hashtags.length > 0 && (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 {video.hashtags.slice(0, 4).map((tag, i) => (
-                  <span key={i} style={{ color: '#93c5fd', fontSize: 12, fontWeight: 600, textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>#{tag}</span>
+                  <span key={i} style={{ color: '#f5a524', fontSize: 12, fontWeight: 600, textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>#{tag}</span>
                 ))}
               </div>
             )}
@@ -447,7 +447,7 @@ export default function VideoFeed({ mode }: VideoFeedProps) {
                   />
                   <button
                     onClick={() => handleComment(video)}
-                    style={{ width: 42, height: 42, borderRadius: '50%', backgroundColor: '#3b82f6', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}
+                    style={{ width: 42, height: 42, borderRadius: '50%', backgroundColor: '#f5a524', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}
                   >
                     <Send style={{ width: 18, height: 18, color: 'white' }} />
                   </button>

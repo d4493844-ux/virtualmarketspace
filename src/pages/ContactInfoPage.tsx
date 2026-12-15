@@ -46,7 +46,7 @@ export default function ContactInfoPage() {
             <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>Email Address</h3>
           </div>
           <input type="email" value={email} disabled className="w-full px-4 py-3 rounded-xl mb-2" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-secondary)', border: '1px solid var(--border-color)' }} />
-          <div className="flex items-center gap-2 text-sm" style={{ color: '#10b981' }}>
+          <div className="flex items-center gap-2 text-sm" style={{ color: '#2dd4bf' }}>
             <Check className="w-4 h-4" />
             Verified
           </div>
@@ -59,7 +59,7 @@ export default function ContactInfoPage() {
             <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>Phone Number</h3>
           </div>
           <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full px-4 py-3 rounded-xl mb-3" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', border: '1px solid var(--border-color)' }} placeholder="+234 XXX XXX XXXX" />
-          <button onClick={handleSave} disabled={loading} className="w-full py-3 rounded-full font-medium flex items-center justify-center gap-2" style={{ backgroundColor: '#3b82f6', color: 'white', opacity: loading ? 0.6 : 1 }}>
+          <button onClick={handleSave} disabled={loading} className="w-full py-3 rounded-full font-medium flex items-center justify-center gap-2" style={{ backgroundColor: '#f5a524', color: '#1a1203', opacity: loading ? 0.6 : 1 }}>
             <Save className="w-4 h-4" />
             {loading ? 'Saving...' : 'Save Changes'}
           </button>

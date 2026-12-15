@@ -60,14 +60,14 @@ const FILTERS = [
 // ── text post backgrounds ────────────────────────────────────────────────────
 const TEXT_BGS = [
   { bg: '#0f172a',                                              text: '#f8fafc' },
-  { bg: 'linear-gradient(135deg,#1e3a8a,#3b82f6)',             text: '#ffffff' },
-  { bg: 'linear-gradient(135deg,#065f46,#10b981)',             text: '#ffffff' },
+  { bg: 'linear-gradient(135deg,#f5a524,#f5a524)',             text: '#ffffff' },
+  { bg: 'linear-gradient(135deg,#2dd4bf,#2dd4bf)',             text: '#ffffff' },
   { bg: 'linear-gradient(135deg,#7c2d12,#ef4444)',             text: '#ffffff' },
-  { bg: 'linear-gradient(135deg,#581c87,#a855f7)',             text: '#ffffff' },
-  { bg: 'linear-gradient(135deg,#92400e,#fbbf24)',             text: '#1a1a1a' },
+  { bg: 'linear-gradient(135deg,#581c87,#f5a524)',             text: '#ffffff' },
+  { bg: 'linear-gradient(135deg,#f5a524,#fbbf24)',             text: '#1a1a1a' },
   { bg: '#ffffff',                                              text: '#0f172a' },
   { bg: 'linear-gradient(135deg,#0c4a6e,#06b6d4)',             text: '#ffffff' },
-  { bg: 'linear-gradient(135deg,#831843,#ec4899)',             text: '#ffffff' },
+  { bg: 'linear-gradient(135deg,#831843,#f5a524)',             text: '#ffffff' },
   { bg: 'linear-gradient(135deg,#14532d,#86efac)',             text: '#0f172a' },
 ];
 
@@ -293,7 +293,7 @@ export default function CreatePostPage() {
           </button>
           <span style={{ flex: 1, fontWeight: 700, fontSize: 16, color: 'var(--text-primary)' }}>New post</span>
           <button onClick={post} disabled={posting}
-            style={{ background: posting ? '#1e40af' : '#0095f6', color: '#fff', border: 'none', borderRadius: 8, padding: '7px 16px', fontWeight: 700, fontSize: 14, cursor: posting ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
+            style={{ background: posting ? '#d98a0b' : '#0095f6', color: '#1a1203', border: 'none', borderRadius: 8, padding: '7px 16px', fontWeight: 700, fontSize: 14, cursor: posting ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
             {posting
               ? <Loader style={{ width: 14, height: 14, animation: 'spin 0.7s linear infinite' }} />
               : null}
@@ -518,14 +518,14 @@ export default function CreatePostPage() {
                 style={{ width: 50, height: 50, borderRadius: 8, overflow: 'hidden', position: 'relative', border: filterId === f.id ? '2.5px solid #fff' : '2px solid rgba(255,255,255,0.25)', cursor: 'pointer', padding: 0 }}>
                 {/* colour swatch */}
                 <div style={{ position: 'absolute', inset: 0, background:
-                  f.id === 'warm'   ? 'linear-gradient(135deg,#f59e0b,#ef4444)' :
-                  f.id === 'cool'   ? 'linear-gradient(135deg,#06b6d4,#6366f1)' :
-                  f.id === 'golden' ? 'linear-gradient(135deg,#fbbf24,#d97706)' :
+                  f.id === 'warm'   ? 'linear-gradient(135deg,#f5a524,#ef4444)' :
+                  f.id === 'cool'   ? 'linear-gradient(135deg,#06b6d4,#f5a524)' :
+                  f.id === 'golden' ? 'linear-gradient(135deg,#fbbf24,#d98a0b)' :
                   f.id === 'drama'  ? 'linear-gradient(135deg,#1e293b,#334155)' :
                   f.id === 'noir'   ? '#111' :
                   f.id === 'mono'   ? 'linear-gradient(135deg,#9ca3af,#374151)' :
-                  f.id === 'lush'   ? 'linear-gradient(135deg,#34d399,#059669)' :
-                  f.id === 'vivid'  ? 'linear-gradient(135deg,#f43f5e,#f59e0b)' :
+                  f.id === 'lush'   ? 'linear-gradient(135deg,#2dd4bf,#14b8a6)' :
+                  f.id === 'vivid'  ? 'linear-gradient(135deg,#f43f5e,#f5a524)' :
                   f.id === 'neon'   ? 'linear-gradient(135deg,#f0abfc,#818cf8)' :
                   f.id === 'dusk'   ? 'linear-gradient(135deg,#7c3aed,#db2777)' :
                   f.id === 'pop'    ? 'linear-gradient(135deg,#22d3ee,#a78bfa)' :

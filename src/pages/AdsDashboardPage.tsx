@@ -81,10 +81,10 @@ export default function AdsDashboardPage() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return '#10b981';
-      case 'paused': return '#f59e0b';
+      case 'active': return '#2dd4bf';
+      case 'paused': return '#f5a524';
       case 'completed': return '#6b7280';
-      case 'pending_payment': return '#3b82f6';
+      case 'pending_payment': return '#f5a524';
       default: return '#ef4444';
     }
   };
@@ -106,7 +106,7 @@ export default function AdsDashboardPage() {
           </button>
           <h1 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>Ads Manager</h1>
         </div>
-        <button onClick={() => navigate('/ads/create')} className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#3b82f6' }}>
+        <button onClick={() => navigate('/ads/create')} className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#f5a524' }}>
           <Plus className="w-5 h-5 text-white" />
         </button>
       </div>
@@ -116,7 +116,7 @@ export default function AdsDashboardPage() {
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-xl p-4" style={{ backgroundColor: 'var(--bg-secondary)' }}>
             <div className="flex items-center gap-2 mb-2">
-              <Eye className="w-4 h-4" style={{ color: '#3b82f6' }} />
+              <Eye className="w-4 h-4" style={{ color: '#f5a524' }} />
               <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Impressions</p>
             </div>
             <p className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{stats.totalImpressions.toLocaleString()}</p>
@@ -124,7 +124,7 @@ export default function AdsDashboardPage() {
 
           <div className="rounded-xl p-4" style={{ backgroundColor: 'var(--bg-secondary)' }}>
             <div className="flex items-center gap-2 mb-2">
-              <MousePointer className="w-4 h-4" style={{ color: '#10b981' }} />
+              <MousePointer className="w-4 h-4" style={{ color: '#2dd4bf' }} />
               <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Clicks</p>
             </div>
             <p className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{stats.totalClicks.toLocaleString()}</p>
@@ -132,7 +132,7 @@ export default function AdsDashboardPage() {
 
           <div className="rounded-xl p-4" style={{ backgroundColor: 'var(--bg-secondary)' }}>
             <div className="flex items-center gap-2 mb-2">
-              <ShoppingCart className="w-4 h-4" style={{ color: '#f59e0b' }} />
+              <ShoppingCart className="w-4 h-4" style={{ color: '#f5a524' }} />
               <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Conversions</p>
             </div>
             <p className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{stats.totalConversions}</p>
@@ -156,7 +156,7 @@ export default function AdsDashboardPage() {
               <TrendingUp className="w-12 h-12 mx-auto mb-3" style={{ color: 'var(--text-secondary)' }} />
               <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>No Ad Campaigns Yet</p>
               <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>Start promoting your products to reach more buyers</p>
-              <button onClick={() => navigate('/ads/create')} className="px-6 py-2 rounded-full font-medium" style={{ backgroundColor: '#3b82f6', color: 'white' }}>
+              <button onClick={() => navigate('/ads/create')} className="px-6 py-2 rounded-full font-medium" style={{ backgroundColor: '#f5a524', color: '#1a1203' }}>
                 Create Your First Ad
               </button>
             </div>

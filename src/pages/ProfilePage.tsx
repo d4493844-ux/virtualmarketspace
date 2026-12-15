@@ -133,7 +133,7 @@ export default function ProfilePage() {
             <div className="flex items-center gap-2 mb-1">
               <h2 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{profileToShow.display_name}</h2>
               {profileToShow.is_verified && (
-                <BadgeCheck className="w-5 h-5 text-blue-500" fill="currentColor" />
+                <BadgeCheck className="w-5 h-5 text-amber-500" fill="currentColor" />
               )}
             </div>
             {profileToShow.location && (
@@ -184,7 +184,7 @@ export default function ProfilePage() {
             <button
               onClick={() => navigate('/catalogue')}
               className="w-full py-3 rounded-full font-medium mb-6"
-              style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}
+              style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)' }}
             >
               Manage Catalogue
             </button>

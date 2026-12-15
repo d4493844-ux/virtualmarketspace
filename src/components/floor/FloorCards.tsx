@@ -43,7 +43,10 @@ function headline(p: FloorPost) {
   return first.length > 64 ? first.slice(0, 61).trimEnd() + '...' : first;
 }
 
-export function Hero({ posts, mobile, paused }: { posts: FloorPost[]; mobile: boolean; paused: boolean }) {
+export type OpenFn = (id: string, rect: DOMRect | null) => void;
+
+export function Hero({ posts, mobile, paused, onOpen }: { posts: FloorPost[]; mobile: boolean; paused: boolean; onOpen: OpenFn }) {
+  const heroRef = useRef<HTMLDivElement | null>(null);
   const nav = useNavigate();
   const { qtyOf, add } = usePostBasket();
   const list = useMemo(() => {
@@ -66,7 +69,7 @@ export function Hero({ posts, mobile, paused }: { posts: FloorPost[]; mobile: bo
   const inBasket = qtyOf(p) > 0;
 
   return (
-    <div className={`mf-hero ${mobile ? 'mf-hero-m' : 'mf-hero-d'}`} style={{ display: 'flex', flexDirection: 'column' }}>
+    <div ref={heroRef} data-post-id={p.id} className={`mf-hero ${mobile ? 'mf-hero-m' : 'mf-hero-d'}`} style={{ display: 'flex', flexDirection: 'column' }}>
       {p.videoUrl ? (
         <video key={p.id} className="mf-hero-media" src={p.videoUrl} poster={p.cover || undefined} muted loop playsInline autoPlay />
       ) : p.cover ? (
@@ -118,7 +121,7 @@ export function Hero({ posts, mobile, paused }: { posts: FloorPost[]; mobile: bo
         <button className="mf-btn ghost" onClick={() => nav(`/store/${p.seller.id}`)}>
           <Store size={16} /> Visit stall
         </button>
-        <button className="mf-btn ghost" style={{ padding: 11 }} onClick={() => nav(`/video/${p.id}`)} aria-label="Open post">
+        <button className="mf-btn ghost" style={{ padding: 11 }} onClick={() => onOpen(p.id, heroRef.current?.getBoundingClientRect() || null)} aria-label="Open post">
           <Play size={16} />
         </button>
       </div>
@@ -126,13 +129,13 @@ export function Hero({ posts, mobile, paused }: { posts: FloorPost[]; mobile: bo
   );
 }
 
-export function PlayingNext({ posts, horizontal, onPick }: { posts: FloorPost[]; horizontal: boolean; onPick: (p: FloorPost) => void }) {
+export function PlayingNext({ posts, horizontal, onPick }: { posts: FloorPost[]; horizontal: boolean; onPick: (p: FloorPost, rect: DOMRect | null) => void }) {
   if (!posts.length) return null;
   if (horizontal) {
     return (
       <div className="mf-hscroll">
         {posts.map((p) => (
-          <div key={p.id} className="mf-mini" onClick={() => onPick(p)}>
+          <div key={p.id} className="mf-mini" onClick={(e) => onPick(p, e.currentTarget.getBoundingClientRect())}>
             <div className="mf-thumb" style={{ backgroundImage: p.cover ? `url(${p.cover})` : undefined }} />
             <div style={{ padding: '8px 10px 10px' }}>
               <div style={{ fontSize: 12.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.product?.title || headline(p)}</div>
@@ -146,7 +149,7 @@ export function PlayingNext({ posts, horizontal, onPick }: { posts: FloorPost[];
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
       {posts.map((p) => (
-        <div key={p.id} className="mf-next-row" onClick={() => onPick(p)}>
+        <div key={p.id} className="mf-next-row" onClick={(e) => onPick(p, e.currentTarget.getBoundingClientRect())}>
           <div className="mf-thumb" style={{ backgroundImage: p.cover ? `url(${p.cover})` : undefined }} />
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 13.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.product?.title || headline(p)}</div>
@@ -161,7 +164,7 @@ export function PlayingNext({ posts, horizontal, onPick }: { posts: FloorPost[];
 
 const RATIOS = [1.32, 1.12, 1.45, 1.2, 1.38, 1.05];
 
-function Tile({ p, idx, paused }: { p: FloorPost; idx: number; paused: boolean }) {
+function Tile({ p, idx, paused, onOpen }: { p: FloorPost; idx: number; paused: boolean; onOpen: OpenFn }) {
   const nav = useNavigate();
   const { qtyOf, add } = usePostBasket();
   const vref = useRef<HTMLVideoElement | null>(null);
@@ -187,7 +190,7 @@ function Tile({ p, idx, paused }: { p: FloorPost; idx: number; paused: boolean }
 
   return (
     <div className="mf-tile">
-      <div ref={boxRef} className="mf-tile-media" style={{ paddingBottom: `${RATIOS[idx % RATIOS.length] * 100}%` }} onClick={() => nav(`/video/${p.id}`)}>
+      <div ref={boxRef} data-post-id={p.id} className="mf-tile-media" style={{ paddingBottom: `${RATIOS[idx % RATIOS.length] * 100}%` }} onClick={() => onOpen(p.id, boxRef.current?.getBoundingClientRect() || null)}>
         {p.cover && <img src={p.cover} alt="" loading="lazy" />}
         {p.videoUrl && <video ref={vref} src={p.videoUrl} poster={p.cover || undefined} muted loop playsInline preload="none" />}
         <span className="mf-tile-badge">
@@ -217,7 +220,7 @@ function Tile({ p, idx, paused }: { p: FloorPost; idx: number; paused: boolean }
   );
 }
 
-export function Masonry({ posts, columns, paused }: { posts: FloorPost[]; columns: number; paused: boolean }) {
+export function Masonry({ posts, columns, paused, onOpen }: { posts: FloorPost[]; columns: number; paused: boolean; onOpen: OpenFn }) {
   const cols = useMemo(() => {
     const out: { p: FloorPost; idx: number }[][] = Array.from({ length: columns }, () => []);
     posts.forEach((p, idx) => out[idx % columns].push({ p, idx }));
@@ -227,7 +230,7 @@ export function Masonry({ posts, columns, paused }: { posts: FloorPost[]; column
     <div className="mf-cols">
       {cols.map((c, k) => (
         <div className="mf-col" key={k}>
-          {c.map(({ p, idx }) => <Tile key={p.id} p={p} idx={idx} paused={paused} />)}
+          {c.map(({ p, idx }) => <Tile key={p.id} p={p} idx={idx} paused={paused || false} onOpen={onOpen} />)}
         </div>
       ))}
     </div>

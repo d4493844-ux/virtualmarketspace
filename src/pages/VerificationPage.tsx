@@ -139,7 +139,7 @@ export default function VerificationPage() {
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <Loader className="w-7 h-7 animate-spin" style={{ color: '#3b82f6' }} />
+      <Loader className="w-7 h-7 animate-spin" style={{ color: '#f5a524' }} />
     </div>
   );
 
@@ -152,7 +152,7 @@ export default function VerificationPage() {
         <h1 style={{ fontSize: 17, fontWeight: 700, color: 'var(--text-primary)', margin: 0, flex: 1 }}>Verification</h1>
       </div>
       <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <div style={{ borderRadius: 24, padding: 28, textAlign: 'center', background: 'linear-gradient(135deg, #065f46, #059669, #10b981)', boxShadow: '0 8px 32px rgba(16,185,129,0.3)' }}>
+        <div style={{ borderRadius: 24, padding: 28, textAlign: 'center', background: 'linear-gradient(135deg, #2dd4bf, #14b8a6, #2dd4bf)', boxShadow: '0 8px 32px rgba(45,212,191,0.3)' }}>
           <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
             <BadgeCheck size={36} color="white" />
           </div>
@@ -166,7 +166,7 @@ export default function VerificationPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {BENEFITS.map((b, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(16,185,129,0.1)', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{b.icon}</div>
+                <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(45,212,191,0.1)', color: '#14b8a6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{b.icon}</div>
                 <p style={{ fontSize: 14, color: 'var(--text-primary)', margin: 0 }}>{b.text}</p>
               </div>
             ))}
@@ -190,7 +190,7 @@ export default function VerificationPage() {
       </div>
 
       <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <div style={{ borderRadius: 24, padding: 28, textAlign: 'center', background: 'linear-gradient(135deg, #1e3a8a, #1d4ed8, #3b82f6)', boxShadow: '0 8px 32px rgba(59,130,246,0.3)' }}>
+        <div style={{ borderRadius: 24, padding: 28, textAlign: 'center', background: 'linear-gradient(135deg, #f5a524, #d98a0b, #f5a524)', boxShadow: '0 8px 32px rgba(245,165,36,0.3)' }}>
           <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
             <BadgeCheck size={36} color="white" />
           </div>
@@ -203,7 +203,7 @@ export default function VerificationPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {BENEFITS.map((b, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(59,130,246,0.1)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{b.icon}</div>
+                <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(245,165,36,0.1)', color: '#f5a524', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{b.icon}</div>
                 <p style={{ fontSize: 14, color: 'var(--text-primary)', margin: 0 }}>{b.text}</p>
               </div>
             ))}
@@ -211,12 +211,12 @@ export default function VerificationPage() {
         </div>
 
         <div style={{ borderRadius: 20, overflow: 'hidden', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
-          <button onClick={() => setSelectedPlan('monthly')} style={{ padding: 20, textAlign: 'center', cursor: 'pointer', border: 'none', background: selectedPlan === 'monthly' ? '#3b82f6' : 'transparent', color: selectedPlan === 'monthly' ? 'white' : 'var(--text-secondary)', borderRight: '1px solid var(--border-color)', transition: 'all 0.2s' }}>
+          <button onClick={() => setSelectedPlan('monthly')} style={{ padding: 20, textAlign: 'center', cursor: 'pointer', border: 'none', background: selectedPlan === 'monthly' ? '#f5a524' : 'transparent', color: selectedPlan === 'monthly' ? 'white' : 'var(--text-secondary)', borderRight: '1px solid var(--border-color)', transition: 'all 0.2s' }}>
             <p style={{ fontWeight: 800, fontSize: 18, margin: '0 0 4px' }}>N7,000</p>
             <p style={{ fontSize: 12, margin: 0, opacity: 0.75 }}>per month</p>
           </button>
-          <button onClick={() => setSelectedPlan('yearly')} style={{ padding: 20, textAlign: 'center', cursor: 'pointer', border: 'none', background: selectedPlan === 'yearly' ? '#3b82f6' : 'transparent', color: selectedPlan === 'yearly' ? 'white' : 'var(--text-secondary)', position: 'relative', transition: 'all 0.2s' }}>
-            <span style={{ position: 'absolute', top: 8, right: 8, background: '#10b981', color: 'white', fontSize: 9, fontWeight: 700, padding: '2px 6px', borderRadius: 20 }}>SAVE 17%</span>
+          <button onClick={() => setSelectedPlan('yearly')} style={{ padding: 20, textAlign: 'center', cursor: 'pointer', border: 'none', background: selectedPlan === 'yearly' ? '#f5a524' : 'transparent', color: selectedPlan === 'yearly' ? 'white' : 'var(--text-secondary)', position: 'relative', transition: 'all 0.2s' }}>
+            <span style={{ position: 'absolute', top: 8, right: 8, background: '#2dd4bf', color: 'white', fontSize: 9, fontWeight: 700, padding: '2px 6px', borderRadius: 20 }}>SAVE 17%</span>
             <p style={{ fontWeight: 800, fontSize: 18, margin: '0 0 4px' }}>N70,000</p>
             <p style={{ fontSize: 12, margin: 0, opacity: 0.75 }}>per year</p>
           </button>
@@ -225,7 +225,7 @@ export default function VerificationPage() {
         <button
           onClick={() => handlePayment(selectedPlan)}
           disabled={!!paymentLoading}
-          style={{ background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', color: 'white', border: 'none', borderRadius: 50, padding: '16px 24px', fontSize: 15, fontWeight: 700, cursor: paymentLoading ? 'not-allowed' : 'pointer', opacity: paymentLoading ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: '0 4px 16px rgba(59,130,246,0.4)' }}
+          style={{ background: 'linear-gradient(135deg, #f5a524, #d98a0b)', color: 'white', border: 'none', borderRadius: 50, padding: '16px 24px', fontSize: 15, fontWeight: 700, cursor: paymentLoading ? 'not-allowed' : 'pointer', opacity: paymentLoading ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: '0 4px 16px rgba(245,165,36,0.4)' }}
         >
           {paymentLoading ? <><Loader size={18} className="animate-spin" /> Processing...</> : <><Zap size={18} /> Pay N{selectedPlan === 'monthly' ? '7,000' : '70,000'} with Paystack</>}
         </button>

@@ -149,7 +149,7 @@ export default function DeliveryRequestPage() {
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <Loader className="w-7 h-7 animate-spin" style={{ color: '#3b82f6' }} />
+      <Loader className="w-7 h-7 animate-spin" style={{ color: '#f5a524' }} />
     </div>
   );
 
@@ -162,9 +162,9 @@ export default function DeliveryRequestPage() {
       <p className="text-sm mb-2" style={{ color: 'var(--text-secondary)' }}>
         Available riders nearby can now see and accept this delivery. First rider to accept gets the job.
       </p>
-      {pricing && <p className="text-sm font-bold mb-8" style={{ color: '#3b82f6' }}>Estimated delivery: ~{pricing.estimatedMinutes} mins</p>}
+      {pricing && <p className="text-sm font-bold mb-8" style={{ color: '#f5a524' }}>Estimated delivery: ~{pricing.estimatedMinutes} mins</p>}
       <button onClick={() => navigate(-1)} className="w-full py-4 rounded-full font-bold"
-        style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}>Done</button>
+        style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)' }}>Done</button>
     </div>
   );
 
@@ -197,7 +197,7 @@ export default function DeliveryRequestPage() {
         {/* Pickup location */}
         <div className="rounded-2xl p-4" style={{ backgroundColor: 'var(--bg-secondary)' }}>
           <div className="flex items-center gap-2 mb-1">
-            <div className="w-2 h-2 rounded-full bg-green-500" />
+            <div className="w-2 h-2 rounded-full bg-teal-500" />
             <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>Pickup From</p>
           </div>
           <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
@@ -226,7 +226,7 @@ export default function DeliveryRequestPage() {
             {[{v:'small',l:'Small',d:'<2kg'},{v:'medium',l:'Medium',d:'2–10kg'},{v:'heavy',l:'Heavy',d:'>10kg'}].map(({v,l,d}) => (
               <button key={v} type="button" onClick={() => { setWeightClass(v); setPricing(null); }}
                 className="p-3 rounded-xl text-center"
-                style={{ backgroundColor: weightClass === v ? '#3b82f6' : 'var(--bg-secondary)', color: weightClass === v ? 'white' : 'var(--text-primary)', border: `1px solid ${weightClass === v ? '#3b82f6' : 'var(--border-color)'}` }}>
+                style={{ backgroundColor: weightClass === v ? '#f5a524' : 'var(--bg-secondary)', color: weightClass === v ? 'white' : 'var(--text-primary)', border: `1px solid ${weightClass === v ? '#f5a524' : 'var(--border-color)'}` }}>
                 <p className="font-bold text-sm">{l}</p>
                 <p className="text-xs opacity-75">{d}</p>
               </button>
@@ -244,7 +244,7 @@ export default function DeliveryRequestPage() {
         {/* Pricing result */}
         {pricing && (
           <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid var(--border-color)' }}>
-            <div className="p-4" style={{ background: 'linear-gradient(135deg, #1e3a8a, #3b82f6)' }}>
+            <div className="p-4" style={{ background: 'linear-gradient(135deg, #f5a524, #f5a524)' }}>
               <p className="text-white/70 text-xs font-semibold uppercase tracking-wide mb-1">Delivery Fee</p>
               <p className="text-3xl font-black text-white">₦{pricing.deliveryFee.toLocaleString()}</p>
               <div className="flex items-center gap-2 mt-2">
@@ -267,8 +267,8 @@ export default function DeliveryRequestPage() {
               ))}
               {isWithinCommunity && (
                 <div className="flex items-center gap-2 pt-2 mt-2" style={{ borderTop: '1px solid var(--border-color)' }}>
-                  <Bike className="w-4 h-4" style={{ color: '#22c55e' }} />
-                  <p className="text-xs font-semibold" style={{ color: '#22c55e' }}>Within community — flat rate applies</p>
+                  <Bike className="w-4 h-4" style={{ color: '#2dd4bf' }} />
+                  <p className="text-xs font-semibold" style={{ color: '#2dd4bf' }}>Within community — flat rate applies</p>
                 </div>
               )}
             </div>
@@ -277,7 +277,7 @@ export default function DeliveryRequestPage() {
             <div className="px-4 pb-4" style={{ backgroundColor: 'var(--bg-secondary)' }}>
               <div className="rounded-xl p-3 flex items-start gap-2" style={{ backgroundColor: 'rgba(234,179,8,0.08)', border: '1px solid rgba(234,179,8,0.2)' }}>
                 <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: '#ca8a04' }} />
-                <p className="text-xs" style={{ color: '#92400e' }}>
+                <p className="text-xs" style={{ color: '#f5a524' }}>
                   Rider will see the package weight as <strong>{weightClass}</strong>. If the actual weight is different, the rider has the right to decline pickup.
                 </p>
               </div>
@@ -288,7 +288,7 @@ export default function DeliveryRequestPage() {
         {pricing && (
           <button onClick={requestRider} disabled={submitting}
             className="w-full py-4 rounded-full font-bold flex items-center justify-center gap-2"
-            style={{ backgroundColor: '#22c55e', color: 'white', opacity: submitting ? 0.6 : 1 }}>
+            style={{ backgroundColor: '#2dd4bf', color: 'white', opacity: submitting ? 0.6 : 1 }}>
             {submitting ? <><Loader className="w-5 h-5 animate-spin" /> Requesting…</> : <><Bike className="w-5 h-5" /> Request a Rider</>}
           </button>
         )}

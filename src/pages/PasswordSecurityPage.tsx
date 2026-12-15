@@ -13,7 +13,7 @@ function PasswordStrength({ password }: { password: string }) {
     { label: 'Special character', ok: /[^A-Za-z0-9]/.test(password) },
   ];
   const score = checks.filter((c) => c.ok).length;
-  const colors = ['#ef4444', '#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#10b981'];
+  const colors = ['#ef4444', '#ef4444', '#f5a524', '#f5a524', '#2dd4bf', '#2dd4bf'];
   const labels = ['', 'Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'];
 
   if (!password) return null;
@@ -34,9 +34,9 @@ function PasswordStrength({ password }: { password: string }) {
         {checks.map((c) => (
           <div key={c.label} className="flex items-center gap-2">
             {c.ok
-              ? <CheckCircle className="w-3.5 h-3.5" style={{ color: '#10b981' }} />
+              ? <CheckCircle className="w-3.5 h-3.5" style={{ color: '#2dd4bf' }} />
               : <XCircle className="w-3.5 h-3.5" style={{ color: 'var(--text-tertiary)' }} />}
-            <span className="text-[12px]" style={{ color: c.ok ? '#10b981' : 'var(--text-tertiary)' }}>
+            <span className="text-[12px]" style={{ color: c.ok ? '#2dd4bf' : 'var(--text-tertiary)' }}>
               {c.label}
             </span>
           </div>
@@ -147,10 +147,10 @@ export default function PasswordSecurityPage() {
         {success && (
           <div
             className="rounded-2xl p-4 flex items-center gap-3 animate-slide-down"
-            style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)' }}
+            style={{ background: 'rgba(45,212,191,0.1)', border: '1px solid rgba(45,212,191,0.25)' }}
           >
-            <CheckCircle className="w-5 h-5 flex-shrink-0" style={{ color: '#059669' }} />
-            <p className="text-[14px] font-semibold" style={{ color: '#059669' }}>
+            <CheckCircle className="w-5 h-5 flex-shrink-0" style={{ color: '#14b8a6' }} />
+            <p className="text-[14px] font-semibold" style={{ color: '#14b8a6' }}>
               Password updated successfully!
             </p>
           </div>
@@ -159,7 +159,7 @@ export default function PasswordSecurityPage() {
         {/* Change password card */}
         <div className="card p-5 space-y-5 animate-slide-up">
           <div className="flex items-center gap-3">
-            <div className="icon-container" style={{ background: 'linear-gradient(135deg, #6366f1, #4f46e5)' }}>
+            <div className="icon-container" style={{ background: 'linear-gradient(135deg, #f5a524, #d98a0b)' }}>
               <Key className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -202,7 +202,7 @@ export default function PasswordSecurityPage() {
               <p className="text-[12px] mt-2" style={{ color: '#ef4444' }}>Passwords don't match</p>
             )}
             {passwordsMatch && (
-              <p className="text-[12px] mt-2 flex items-center gap-1" style={{ color: '#059669' }}>
+              <p className="text-[12px] mt-2 flex items-center gap-1" style={{ color: '#14b8a6' }}>
                 <CheckCircle className="w-3 h-3" /> Passwords match
               </p>
             )}
@@ -222,7 +222,7 @@ export default function PasswordSecurityPage() {
         {/* Two Factor Authentication */}
         <div className="card p-5 animate-slide-up">
           <div className="flex items-center gap-3 mb-4">
-            <div className="icon-container" style={{ background: 'linear-gradient(135deg, #10b981, #059669)' }}>
+            <div className="icon-container" style={{ background: 'linear-gradient(135deg, #2dd4bf, #14b8a6)' }}>
               <Shield className="w-5 h-5 text-white" />
             </div>
             <div className="flex-1">
@@ -244,7 +244,7 @@ export default function PasswordSecurityPage() {
           {twoFactor && (
             <div
               className="rounded-xl p-3 text-[13px] animate-slide-down"
-              style={{ background: 'rgba(59,130,246,0.08)', color: 'var(--text-secondary)' }}
+              style={{ background: 'rgba(245,165,36,0.08)', color: 'var(--text-secondary)' }}
             >
               Two-factor authentication is coming soon. You'll be able to use an authenticator app or SMS codes.
             </div>
@@ -254,7 +254,7 @@ export default function PasswordSecurityPage() {
         {/* Security tips */}
         <div
           className="card p-5 animate-slide-up"
-          style={{ background: 'rgba(59,130,246,0.04)', border: '1px solid rgba(59,130,246,0.12)' }}
+          style={{ background: 'rgba(245,165,36,0.04)', border: '1px solid rgba(245,165,36,0.12)' }}
         >
           <p className="font-bold text-[14px] mb-3" style={{ color: 'var(--text-primary)' }}>💡 Security Tips</p>
           <ul className="space-y-2">

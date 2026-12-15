@@ -6,12 +6,14 @@ import { Hero, Masonry, PlayingNext, PauseButton } from '../components/floor/Flo
 import { useFloorFeed } from '../hooks/useFloorFeed';
 import { useLocationCtx, Radius } from '../contexts/LocationContext';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import EndlessViewer from '../components/floor/EndlessViewer';
 
 export default function HomePage() {
   const desktop = useIsDesktop();
   const wide = useMediaQuery('(min-width: 1400px)');
-  const nav = useNavigate();
-  const { nearby, others, stalls, loading } = useFloorFeed();
+  const { nearby, others, stalls, loading, hasMore, loadMore } = useFloorFeed();
+  const [viewer, setViewer] = useState<{ id: string; rect: DOMRect | null } | null>(null);
+  const openViewer = (id: string, rect: DOMRect | null) => setViewer({ id, rect });
   const { radius, setRadius, coords, status, request } = useLocationCtx();
   const [paused, setPaused] = useState(false);
 
@@ -20,7 +22,7 @@ export default function HomePage() {
   const heroPosts = nearby.length ? nearby : others;
   const columns = desktop ? (wide ? 3 : 2) : 2;
   const radii: Radius[] = [1, 3, 5];
-  const onPick = (p: { id: string }) => nav(`/video/${p.id}`);
+  const onPick = (p: { id: string }, rect: DOMRect | null) => openViewer(p.id, rect);
 
   const radiusRow = (
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -61,18 +63,18 @@ export default function HomePage() {
           {empty ? <EmptyFloor /> : (
             <>
               <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 250px', gap: 18, alignItems: 'start' }}>
-                <Hero posts={heroPosts} mobile={false} paused={paused} />
+                <Hero posts={heroPosts} mobile={false} paused={paused} onOpen={openViewer} />
                 <div>
                   <div className="mf-label" style={{ margin: '4px 0 8px 8px' }}>Playing next</div>
                   <PlayingNext posts={upNext} horizontal={false} onPick={onPick} />
                 </div>
               </div>
               <Section title="Fresh on the floor" sub="Everything plays as you scroll, nearest first" />
-              <Masonry posts={nearby.length ? nearby : others} columns={columns} paused={paused} />
+              <Masonry posts={nearby.length ? nearby : others} columns={columns} paused={paused} onOpen={openViewer} />
               {nearby.length > 0 && others.length > 0 && (
                 <>
                   <Section title={`Beyond ${radius} km`} sub="More from across VMS" />
-                  <Masonry posts={others} columns={columns} paused={paused} />
+                  <Masonry posts={others} columns={columns} paused={paused} onOpen={openViewer} />
                 </>
               )}
             </>
@@ -91,18 +93,18 @@ export default function HomePage() {
           {locationNudge}
           {empty ? <EmptyFloor /> : (
             <>
-              <Hero posts={heroPosts} mobile paused={paused} />
+              <Hero posts={heroPosts} mobile paused={paused} onOpen={openViewer} />
               <div className="mf-label" style={{ margin: '18px 2px 10px' }}>Playing next</div>
               <PlayingNext posts={upNext} horizontal onPick={onPick} />
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', margin: '22px 2px 12px' }}>
                 <div style={{ fontSize: 19, fontWeight: 700 }}>Fresh on the floor</div>
                 <div className="mf-muted" style={{ fontSize: 12.5 }}>{(nearby.length || all.length)} post{(nearby.length || all.length) === 1 ? '' : 's'} {nearby.length ? 'nearby' : 'on VMS'}</div>
               </div>
-              <Masonry posts={nearby.length ? nearby : others} columns={2} paused={paused} />
+              <Masonry posts={nearby.length ? nearby : others} columns={2} paused={paused} onOpen={openViewer} />
               {nearby.length > 0 && others.length > 0 && (
                 <>
                   <div style={{ fontSize: 16, fontWeight: 700, margin: '24px 2px 12px' }}>Beyond {radius} km</div>
-                  <Masonry posts={others} columns={2} paused={paused} />
+                  <Masonry posts={others} columns={2} paused={paused} onOpen={openViewer} />
                 </>
               )}
             </>
@@ -110,6 +112,17 @@ export default function HomePage() {
         </>
       )}
       {loading && <div className="mf-empty">Loading the floor...</div>}
+      {viewer && (
+        <EndlessViewer
+          posts={all}
+          startId={viewer.id}
+          origin={viewer.rect}
+          radius={radius}
+          hasMore={hasMore}
+          onNeedMore={loadMore}
+          onClose={() => setViewer(null)}
+        />
+      )}
     </FloorShell>
   );
 }

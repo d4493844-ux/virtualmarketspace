@@ -231,7 +231,7 @@ export default function BillingPage() {
         {activeSubscription ? (
           <div
             className="rounded-3xl p-5 animate-slide-up"
-            style={{ background: 'linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #06b6d4 100%)', boxShadow: '0 8px 32px rgba(59,130,246,0.35)' }}
+            style={{ background: 'linear-gradient(135deg, #d98a0b 0%, #f5a524 50%, #06b6d4 100%)', boxShadow: '0 8px 32px rgba(245,165,36,0.35)' }}
           >
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
@@ -289,7 +289,7 @@ export default function BillingPage() {
           >
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
-              style={{ background: 'linear-gradient(135deg, #dbeafe, #eff6ff)' }}
+              style={{ background: 'linear-gradient(135deg, rgba(245,165,36,0.14), rgba(245,165,36,0.12))' }}
             >
               <BadgeCheck className="w-8 h-8" style={{ color: 'var(--brand)' }} />
             </div>
@@ -314,13 +314,13 @@ export default function BillingPage() {
             label="Total Spent"
             value={`₦${transactions.reduce((s, t) => s + (t.amount || 0), 0).toLocaleString()}`}
             icon={<CreditCard className="w-4 h-4 text-white" />}
-            color="linear-gradient(135deg, #8b5cf6, #6d28d9)"
+            color="linear-gradient(135deg, #f5a524, #d98a0b)"
           />
           <StatCard
             label="Transactions"
             value={`${transactions.length}`}
             icon={<Calendar className="w-4 h-4 text-white" />}
-            color="linear-gradient(135deg, #10b981, #059669)"
+            color="linear-gradient(135deg, #2dd4bf, #14b8a6)"
           />
         </div>
 
@@ -364,9 +364,9 @@ export default function BillingPage() {
                 >
                   <div
                     className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0"
-                    style={{ background: 'linear-gradient(135deg, #d1fae5, #a7f3d0)' }}
+                    style={{ background: 'linear-gradient(135deg, rgba(45,212,191,0.14), #a7f3d0)' }}
                   >
-                    <Check className="w-5 h-5" style={{ color: '#059669' }} />
+                    <Check className="w-5 h-5" style={{ color: '#14b8a6' }} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-[14px] truncate" style={{ color: 'var(--text-primary)' }}>
@@ -389,7 +389,7 @@ export default function BillingPage() {
                     </p>
                     <span
                       className="badge"
-                      style={{ background: 'rgba(16,185,129,0.12)', color: '#059669' }}
+                      style={{ background: 'rgba(45,212,191,0.12)', color: '#14b8a6' }}
                     >
                       Paid
                     </span>

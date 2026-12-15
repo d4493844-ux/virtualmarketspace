@@ -134,7 +134,7 @@ export default function PublicStorePage() {
               </div>
             )}
             {seller.is_verified && (
-              <div className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full flex items-center justify-center" style={{ background: '#3b82f6' }}>
+              <div className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full flex items-center justify-center" style={{ background: '#f5a524' }}>
                 <BadgeCheck size={14} color="#fff" fill="#fff" />
               </div>
             )}
@@ -188,7 +188,7 @@ export default function PublicStorePage() {
           <button
             onClick={handleMessage}
             className="flex-1 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2"
-            style={{ background: '#fff', color: '#0f172a' }}
+            style={{ background: 'var(--bg-secondary)', color: 'var(--text-primary)' }}
           >
             <MessageCircle size={16} /> Message Seller
           </button>
@@ -326,7 +326,7 @@ export default function PublicStorePage() {
                   <div className="flex items-center gap-2">
                     <span
                       className="text-xs font-medium px-2 py-0.5 rounded-full"
-                      style={{ backgroundColor: product.stock > 0 ? '#d1fae5' : '#fee2e2', color: product.stock > 0 ? '#065f46' : '#b91c1c' }}
+                      style={{ backgroundColor: product.stock > 0 ? 'rgba(45,212,191,0.14)' : 'rgba(239,68,68,0.14)', color: product.stock > 0 ? '#2dd4bf' : '#f87171' }}
                     >
                       {product.stock > 0 ? 'In Stock' : 'Sold Out'}
                     </span>

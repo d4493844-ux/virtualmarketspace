@@ -84,14 +84,14 @@ function AgentLogin({ onLogin }: { onLogin: (agent: Agent) => void }) {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #0f172a, #1e3a8a)', padding: 20 }}>
-      <div style={{ width: '100%', maxWidth: 400, background: 'white', borderRadius: 24, padding: 32, boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #0f172a, #f5a524)', padding: 20 }}>
+      <div style={{ width: '100%', maxWidth: 400, background: 'var(--bg-secondary)', borderRadius: 24, padding: 32, boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div style={{ width: 60, height: 60, borderRadius: 18, background: 'linear-gradient(135deg, #1d4ed8, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
+          <div style={{ width: 60, height: 60, borderRadius: 18, background: 'linear-gradient(135deg, #d98a0b, #f5a524)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
             <MessageCircle size={28} color="white" />
           </div>
-          <h1 style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', margin: '0 0 4px' }}>VMS Support Agent</h1>
-          <p style={{ color: '#64748b', fontSize: 14, margin: 0 }}>Agent Portal Login</p>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 4px' }}>VMS Support Agent</h1>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 14, margin: 0 }}>Agent Portal Login</p>
         </div>
 
         {error && (
@@ -103,25 +103,25 @@ function AgentLogin({ onLogin }: { onLogin: (agent: Agent) => void }) {
 
         <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 6 }}>Email Address</label>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>Email Address</label>
             <input type="email" value={email} onChange={e => setEmail(e.target.value)} required
               placeholder="agent@virtualmarketspace.com"
-              style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid #e2e8f0', fontSize: 14, outline: 'none', boxSizing: 'border-box', color: '#0f172a' }} />
+              style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid rgba(255,255,255,0.10)', fontSize: 14, outline: 'none', boxSizing: 'border-box', color: 'var(--text-primary)' }} />
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 6 }}>Password</label>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>Password</label>
             <input type="password" value={password} onChange={e => setPassword(e.target.value)} required
               placeholder="Enter your password"
-              style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid #e2e8f0', fontSize: 14, outline: 'none', boxSizing: 'border-box', color: '#0f172a' }} />
+              style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid rgba(255,255,255,0.10)', fontSize: 14, outline: 'none', boxSizing: 'border-box', color: 'var(--text-primary)' }} />
           </div>
           <button type="submit" disabled={loading}
-            style={{ padding: '14px', borderRadius: 12, background: 'linear-gradient(135deg, #1d4ed8, #3b82f6)', color: 'white', border: 'none', fontWeight: 700, fontSize: 15, cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, marginTop: 4 }}>
+            style={{ padding: '14px', borderRadius: 12, background: 'linear-gradient(135deg, #d98a0b, #f5a524)', color: 'white', border: 'none', fontWeight: 700, fontSize: 15, cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, marginTop: 4 }}>
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
 
         <p style={{ textAlign: 'center', marginTop: 20, fontSize: 12, color: '#94a3b8' }}>
-          Login credentials are provided by VMS Admin.<br />Contact <a href="mailto:support@virtualmarketspace.com" style={{ color: '#3b82f6' }}>support@virtualmarketspace.com</a>
+          Login credentials are provided by VMS Admin.<br />Contact <a href="mailto:support@virtualmarketspace.com" style={{ color: '#f5a524' }}>support@virtualmarketspace.com</a>
         </p>
       </div>
     </div>
@@ -259,12 +259,12 @@ function AgentDashboard({ agent, onLogout }: { agent: Agent; onLogout: () => voi
   };
 
   return (
-    <div style={{ display: 'flex', height: '100vh', background: '#f1f5f9', fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif' }}>
+    <div style={{ display: 'flex', height: '100vh', background: 'var(--bg-tertiary)', fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif' }}>
       {/* Sidebar */}
       {sidebarOpen && (
-        <div style={{ width: 300, background: 'white', borderRight: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
+        <div style={{ width: 300, background: 'var(--bg-secondary)', borderRight: '1px solid rgba(255,255,255,0.10)', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
           {/* Agent header */}
-          <div style={{ padding: '16px 20px', background: 'linear-gradient(135deg, #0f172a, #1e3a8a)', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ padding: '16px 20px', background: 'linear-gradient(135deg, #0f172a, #f5a524)', display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ width: 38, height: 38, borderRadius: 12, background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <User size={20} color="white" />
             </div>
@@ -281,18 +281,18 @@ function AgentDashboard({ agent, onLogout }: { agent: Agent; onLogout: () => voi
           </div>
 
           {/* Stats bar */}
-          <div style={{ display: 'flex', padding: '12px 16px', gap: 12, borderBottom: '1px solid #e2e8f0' }}>
-            <div style={{ flex: 1, textAlign: 'center', background: '#fef3c7', borderRadius: 10, padding: '8px 4px' }}>
-              <p style={{ fontSize: 20, fontWeight: 800, color: '#d97706', margin: 0 }}>{waitingSessions.length}</p>
-              <p style={{ fontSize: 10, color: '#92400e', margin: 0, fontWeight: 600 }}>WAITING</p>
+          <div style={{ display: 'flex', padding: '12px 16px', gap: 12, borderBottom: '1px solid rgba(255,255,255,0.10)' }}>
+            <div style={{ flex: 1, textAlign: 'center', background: 'rgba(245,165,36,0.14)', borderRadius: 10, padding: '8px 4px' }}>
+              <p style={{ fontSize: 20, fontWeight: 800, color: '#d98a0b', margin: 0 }}>{waitingSessions.length}</p>
+              <p style={{ fontSize: 10, color: '#f5a524', margin: 0, fontWeight: 600 }}>WAITING</p>
             </div>
             <div style={{ flex: 1, textAlign: 'center', background: '#dcfce7', borderRadius: 10, padding: '8px 4px' }}>
               <p style={{ fontSize: 20, fontWeight: 800, color: '#16a34a', margin: 0 }}>{activeSessions.length}</p>
               <p style={{ fontSize: 10, color: '#166534', margin: 0, fontWeight: 600 }}>ACTIVE</p>
             </div>
-            <div style={{ flex: 1, textAlign: 'center', background: '#dbeafe', borderRadius: 10, padding: '8px 4px' }}>
-              <p style={{ fontSize: 20, fontWeight: 800, color: '#1d4ed8', margin: 0 }}>{sessions.length}</p>
-              <p style={{ fontSize: 10, color: '#1e40af', margin: 0, fontWeight: 600 }}>TOTAL</p>
+            <div style={{ flex: 1, textAlign: 'center', background: 'rgba(245,165,36,0.14)', borderRadius: 10, padding: '8px 4px' }}>
+              <p style={{ fontSize: 20, fontWeight: 800, color: '#d98a0b', margin: 0 }}>{sessions.length}</p>
+              <p style={{ fontSize: 10, color: '#d98a0b', margin: 0, fontWeight: 600 }}>TOTAL</p>
             </div>
           </div>
 
@@ -300,18 +300,18 @@ function AgentDashboard({ agent, onLogout }: { agent: Agent; onLogout: () => voi
           <div style={{ flex: 1, overflowY: 'auto' }}>
             {waitingSessions.length > 0 && (
               <div>
-                <p style={{ padding: '10px 16px 6px', fontSize: 10, fontWeight: 700, color: '#d97706', textTransform: 'uppercase', margin: 0, letterSpacing: '0.08em' }}>⏳ Waiting for Agent</p>
+                <p style={{ padding: '10px 16px 6px', fontSize: 10, fontWeight: 700, color: '#d98a0b', textTransform: 'uppercase', margin: 0, letterSpacing: '0.08em' }}>⏳ Waiting for Agent</p>
                 {waitingSessions.map(s => (
                   <button key={s.id} onClick={() => joinSession(s)}
-                    style={{ width: '100%', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 10, background: activeSession?.id === s.id ? '#eff6ff' : 'transparent', border: 'none', cursor: 'pointer', borderLeft: activeSession?.id === s.id ? '3px solid #3b82f6' : '3px solid transparent', textAlign: 'left' }}>
-                    <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#fef3c7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <span style={{ fontWeight: 700, color: '#d97706', fontSize: 13 }}>{s.user?.display_name?.[0]?.toUpperCase() || '?'}</span>
+                    style={{ width: '100%', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 10, background: activeSession?.id === s.id ? 'rgba(245,165,36,0.12)' : 'transparent', border: 'none', cursor: 'pointer', borderLeft: activeSession?.id === s.id ? '3px solid #f5a524' : '3px solid transparent', textAlign: 'left' }}>
+                    <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(245,165,36,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <span style={{ fontWeight: 700, color: '#d98a0b', fontSize: 13 }}>{s.user?.display_name?.[0]?.toUpperCase() || '?'}</span>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontWeight: 600, fontSize: 13, color: '#0f172a', margin: 0 }}>{s.user?.display_name}</p>
-                      <p style={{ fontSize: 11, color: '#64748b', margin: 0 }}>Waiting · {new Date(s.created_at).toLocaleTimeString()}</p>
+                      <p style={{ fontWeight: 600, fontSize: 13, color: 'var(--text-primary)', margin: 0 }}>{s.user?.display_name}</p>
+                      <p style={{ fontSize: 11, color: 'var(--text-secondary)', margin: 0 }}>Waiting · {new Date(s.created_at).toLocaleTimeString()}</p>
                     </div>
-                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#f59e0b', flexShrink: 0 }} />
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#f5a524', flexShrink: 0 }} />
                   </button>
                 ))}
               </div>
@@ -322,15 +322,15 @@ function AgentDashboard({ agent, onLogout }: { agent: Agent; onLogout: () => voi
                 <p style={{ padding: '10px 16px 6px', fontSize: 10, fontWeight: 700, color: '#16a34a', textTransform: 'uppercase', margin: 0, letterSpacing: '0.08em' }}>✅ Active Chats</p>
                 {activeSessions.map(s => (
                   <button key={s.id} onClick={() => { setActiveSession(s); loadMessages(s.id); }}
-                    style={{ width: '100%', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 10, background: activeSession?.id === s.id ? '#eff6ff' : 'transparent', border: 'none', cursor: 'pointer', borderLeft: activeSession?.id === s.id ? '3px solid #3b82f6' : '3px solid transparent', textAlign: 'left' }}>
+                    style={{ width: '100%', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 10, background: activeSession?.id === s.id ? 'rgba(245,165,36,0.12)' : 'transparent', border: 'none', cursor: 'pointer', borderLeft: activeSession?.id === s.id ? '3px solid #f5a524' : '3px solid transparent', textAlign: 'left' }}>
                     <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       <span style={{ fontWeight: 700, color: '#16a34a', fontSize: 13 }}>{s.user?.display_name?.[0]?.toUpperCase() || '?'}</span>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontWeight: 600, fontSize: 13, color: '#0f172a', margin: 0 }}>{s.user?.display_name}</p>
-                      <p style={{ fontSize: 11, color: '#64748b', margin: 0 }}>Active · {s.user?.email}</p>
+                      <p style={{ fontWeight: 600, fontSize: 13, color: 'var(--text-primary)', margin: 0 }}>{s.user?.display_name}</p>
+                      <p style={{ fontSize: 11, color: 'var(--text-secondary)', margin: 0 }}>Active · {s.user?.email}</p>
                     </div>
-                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#22c55e', flexShrink: 0 }} />
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#2dd4bf', flexShrink: 0 }} />
                   </button>
                 ))}
               </div>
@@ -345,8 +345,8 @@ function AgentDashboard({ agent, onLogout }: { agent: Agent; onLogout: () => voi
             )}
           </div>
 
-          <div style={{ padding: 12, borderTop: '1px solid #e2e8f0' }}>
-            <button onClick={loadSessions} style={{ width: '100%', padding: '8px', borderRadius: 10, background: '#f1f5f9', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, cursor: 'pointer', fontSize: 12, color: '#64748b', fontWeight: 600 }}>
+          <div style={{ padding: 12, borderTop: '1px solid rgba(255,255,255,0.10)' }}>
+            <button onClick={loadSessions} style={{ width: '100%', padding: '8px', borderRadius: 10, background: 'var(--bg-tertiary)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, cursor: 'pointer', fontSize: 12, color: 'var(--text-secondary)', fontWeight: 600 }}>
               <RefreshCw size={13} /> Refresh
             </button>
           </div>
@@ -356,15 +356,15 @@ function AgentDashboard({ agent, onLogout }: { agent: Agent; onLogout: () => voi
       {/* Main chat area */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         {/* Top bar */}
-        <div style={{ height: 60, background: 'white', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', padding: '0 20px', gap: 14, flexShrink: 0 }}>
-          <button onClick={() => setSidebarOpen(!sidebarOpen)} style={{ width: 36, height: 36, borderRadius: 10, background: '#f1f5f9', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+        <div style={{ height: 60, background: 'var(--bg-secondary)', borderBottom: '1px solid rgba(255,255,255,0.10)', display: 'flex', alignItems: 'center', padding: '0 20px', gap: 14, flexShrink: 0 }}>
+          <button onClick={() => setSidebarOpen(!sidebarOpen)} style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--bg-tertiary)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
             <Menu size={18} color="#374151" />
           </button>
           {activeSession ? (
             <>
               <div style={{ flex: 1 }}>
-                <p style={{ fontWeight: 700, color: '#0f172a', margin: 0, fontSize: 15 }}>{activeSession.user?.display_name}</p>
-                <p style={{ color: '#64748b', fontSize: 12, margin: 0 }}>{activeSession.user?.email}</p>
+                <p style={{ fontWeight: 700, color: 'var(--text-primary)', margin: 0, fontSize: 15 }}>{activeSession.user?.display_name}</p>
+                <p style={{ color: 'var(--text-secondary)', fontSize: 12, margin: 0 }}>{activeSession.user?.email}</p>
               </div>
               <button onClick={resolveSession} style={{ padding: '8px 16px', borderRadius: 10, background: '#dcfce7', border: 'none', color: '#16a34a', fontWeight: 700, fontSize: 13, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
                 <CheckCircle size={14} /> Mark Resolved
@@ -372,8 +372,8 @@ function AgentDashboard({ agent, onLogout }: { agent: Agent; onLogout: () => voi
             </>
           ) : (
             <div style={{ flex: 1 }}>
-              <p style={{ fontWeight: 700, color: '#0f172a', margin: 0 }}>VMS Agent Dashboard</p>
-              <p style={{ color: '#64748b', fontSize: 12, margin: 0 }}>Select a session to start chatting</p>
+              <p style={{ fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>VMS Agent Dashboard</p>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 12, margin: 0 }}>Select a session to start chatting</p>
             </div>
           )}
         </div>
@@ -381,30 +381,30 @@ function AgentDashboard({ agent, onLogout }: { agent: Agent; onLogout: () => voi
         {/* Messages */}
         {activeSession ? (
           <>
-            <div style={{ flex: 1, overflowY: 'auto', padding: '20px', display: 'flex', flexDirection: 'column', gap: 12, background: '#f8fafc' }}>
+            <div style={{ flex: 1, overflowY: 'auto', padding: '20px', display: 'flex', flexDirection: 'column', gap: 12, background: 'var(--bg-tertiary)' }}>
               {messages.map(msg => (
                 <div key={msg.id} style={{ display: 'flex', flexDirection: msg.sender_type === 'agent' ? 'row-reverse' : 'row', alignItems: 'flex-end', gap: 8 }}>
                   {msg.sender_type === 'system' ? (
-                    <div style={{ width: '100%', textAlign: 'center', padding: '8px 16px', background: 'rgba(59,130,246,0.08)', borderRadius: 12, fontSize: 12, color: '#3b82f6', fontWeight: 500 }}>
+                    <div style={{ width: '100%', textAlign: 'center', padding: '8px 16px', background: 'rgba(245,165,36,0.08)', borderRadius: 12, fontSize: 12, color: '#f5a524', fontWeight: 500 }}>
                       {renderContent(msg.content)}
                     </div>
                   ) : (
                     <>
                       {msg.sender_type !== 'agent' && (
-                        <div style={{ width: 28, height: 28, borderRadius: '50%', background: msg.sender_type === 'bot' ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                          {msg.sender_type === 'bot' ? <Bot size={13} color="white" /> : <span style={{ fontSize: 11, fontWeight: 700, color: '#374151' }}>{activeSession.user?.display_name?.[0]?.toUpperCase()}</span>}
+                        <div style={{ width: 28, height: 28, borderRadius: '50%', background: msg.sender_type === 'bot' ? 'linear-gradient(135deg, #f5a524, #d98a0b)' : '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                          {msg.sender_type === 'bot' ? <Bot size={13} color="white" /> : <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-primary)' }}>{activeSession.user?.display_name?.[0]?.toUpperCase()}</span>}
                         </div>
                       )}
                       <div style={{
                         maxWidth: '70%', padding: '10px 14px',
                         borderRadius: msg.sender_type === 'agent' ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
-                        background: msg.sender_type === 'agent' ? 'linear-gradient(135deg, #1d4ed8, #3b82f6)' : 'white',
+                        background: msg.sender_type === 'agent' ? 'linear-gradient(135deg, #d98a0b, #f5a524)' : 'white',
                         color: msg.sender_type === 'agent' ? 'white' : '#0f172a',
                         fontSize: 14, lineHeight: 1.5,
                         border: msg.sender_type === 'agent' ? 'none' : '1px solid #e2e8f0',
                         boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
                       }}>
-                        {msg.sender_type === 'bot' && <p style={{ fontSize: 10, color: '#3b82f6', margin: '0 0 4px', fontWeight: 700 }}>🤖 VMS Bot</p>}
+                        {msg.sender_type === 'bot' && <p style={{ fontSize: 10, color: '#f5a524', margin: '0 0 4px', fontWeight: 700 }}>🤖 VMS Bot</p>}
                         {renderContent(msg.content)}
                         <p style={{ fontSize: 10, margin: '4px 0 0', color: msg.sender_type === 'agent' ? 'rgba(255,255,255,0.6)' : '#94a3b8', textAlign: 'right' }}>
                           {new Date(msg.created_at).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' })}
@@ -417,33 +417,33 @@ function AgentDashboard({ agent, onLogout }: { agent: Agent; onLogout: () => voi
               <div ref={bottomRef} />
             </div>
 
-            <div style={{ padding: '12px 20px 16px', background: 'white', borderTop: '1px solid #e2e8f0', display: 'flex', gap: 10, alignItems: 'center' }}>
+            <div style={{ padding: '12px 20px 16px', background: 'var(--bg-secondary)', borderTop: '1px solid rgba(255,255,255,0.10)', display: 'flex', gap: 10, alignItems: 'center' }}>
               <input
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && !e.shiftKey && sendMessage()}
                 placeholder="Type your reply..."
-                style={{ flex: 1, padding: '12px 16px', borderRadius: 50, border: '1.5px solid #e2e8f0', fontSize: 14, outline: 'none', color: '#0f172a' }}
+                style={{ flex: 1, padding: '12px 16px', borderRadius: 50, border: '1.5px solid rgba(255,255,255,0.10)', fontSize: 14, outline: 'none', color: 'var(--text-primary)' }}
               />
               <button onClick={sendMessage} disabled={!input.trim() || loading}
-                style={{ width: 44, height: 44, borderRadius: '50%', background: input.trim() ? 'linear-gradient(135deg, #1d4ed8, #3b82f6)' : '#e2e8f0', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: input.trim() ? 'pointer' : 'not-allowed', flexShrink: 0 }}>
+                style={{ width: 44, height: 44, borderRadius: '50%', background: input.trim() ? 'linear-gradient(135deg, #d98a0b, #f5a524)' : '#e2e8f0', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: input.trim() ? 'pointer' : 'not-allowed', flexShrink: 0 }}>
                 <Send size={18} color={input.trim() ? 'white' : '#94a3b8'} />
               </button>
             </div>
           </>
         ) : (
-          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16, background: '#f8fafc' }}>
-            <div style={{ width: 80, height: 80, borderRadius: 24, background: 'linear-gradient(135deg, #dbeafe, #eff6ff)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <MessageCircle size={36} color="#3b82f6" />
+          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16, background: 'var(--bg-tertiary)' }}>
+            <div style={{ width: 80, height: 80, borderRadius: 24, background: 'linear-gradient(135deg, rgba(245,165,36,0.14), rgba(245,165,36,0.12))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <MessageCircle size={36} color="#f5a524" />
             </div>
             <div style={{ textAlign: 'center' }}>
-              <p style={{ fontSize: 20, fontWeight: 800, color: '#0f172a', margin: '0 0 8px' }}>Ready to Help</p>
-              <p style={{ fontSize: 14, color: '#64748b', margin: 0 }}>Select a session from the sidebar to start chatting</p>
+              <p style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 8px' }}>Ready to Help</p>
+              <p style={{ fontSize: 14, color: 'var(--text-secondary)', margin: 0 }}>Select a session from the sidebar to start chatting</p>
             </div>
             {waitingSessions.length > 0 && (
-              <div style={{ padding: '12px 20px', borderRadius: 50, background: '#fef3c7', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Bell size={16} color="#d97706" />
-                <p style={{ color: '#d97706', fontWeight: 700, fontSize: 13, margin: 0 }}>{waitingSessions.length} customer{waitingSessions.length > 1 ? 's' : ''} waiting for help!</p>
+              <div style={{ padding: '12px 20px', borderRadius: 50, background: 'rgba(245,165,36,0.14)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Bell size={16} color="#d98a0b" />
+                <p style={{ color: '#d98a0b', fontWeight: 700, fontSize: 13, margin: 0 }}>{waitingSessions.length} customer{waitingSessions.length > 1 ? 's' : ''} waiting for help!</p>
               </div>
             )}
           </div>

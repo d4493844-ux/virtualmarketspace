@@ -146,7 +146,7 @@ export default function VideoDetailPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
         <p className="text-lg mb-4" style={{ color: 'var(--text-primary)' }}>Post not found</p>
-        <button onClick={() => navigate('/')} className="px-6 py-2 rounded-full" style={{ backgroundColor: '#3b82f6', color: 'white' }}>Go Home</button>
+        <button onClick={() => navigate('/')} className="px-6 py-2 rounded-full" style={{ backgroundColor: '#f5a524', color: '#1a1203' }}>Go Home</button>
       </div>
     );
   }
@@ -191,7 +191,7 @@ export default function VideoDetailPage() {
         {video.hashtags && video.hashtags.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-4">
             {video.hashtags.map((tag, i) => (
-              <span key={i} className="text-sm" style={{ color: '#3b82f6' }}>#{tag}</span>
+              <span key={i} className="text-sm" style={{ color: '#f5a524' }}>#{tag}</span>
             ))}
           </div>
         )}
@@ -224,7 +224,7 @@ export default function VideoDetailPage() {
               style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)' }}
               onKeyDown={(e) => { if (e.key === 'Enter') handleComment(); }}
             />
-            <button onClick={handleComment} className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#3b82f6' }}>
+            <button onClick={handleComment} className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#f5a524' }}>
               <Send className="w-5 h-5 text-white" />
             </button>
           </div>

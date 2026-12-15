@@ -43,7 +43,7 @@ export default function LanguageRegionPage() {
                 <span className="text-2xl">{lang.flag}</span>
                 <p className="font-medium" style={{ color: 'var(--text-primary)' }}>{lang.name}</p>
               </div>
-              {selectedLanguage === lang.code && <Check className="w-5 h-5" style={{ color: '#3b82f6' }} />}
+              {selectedLanguage === lang.code && <Check className="w-5 h-5" style={{ color: '#f5a524' }} />}
             </button>
           ))}
         </div>
@@ -60,7 +60,7 @@ export default function LanguageRegionPage() {
                 </div>
                 <p className="font-medium" style={{ color: 'var(--text-primary)' }}>{currency.name}</p>
               </div>
-              {selectedCurrency === currency.code && <Check className="w-5 h-5" style={{ color: '#3b82f6' }} />}
+              {selectedCurrency === currency.code && <Check className="w-5 h-5" style={{ color: '#f5a524' }} />}
             </button>
           ))}
         </div>

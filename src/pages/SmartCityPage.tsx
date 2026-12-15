@@ -23,7 +23,7 @@ export default function SmartCityPage() {
       <div className="p-6 space-y-8">
         {/* Hero Section */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-24 h-24 rounded-full mb-4" style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)' }}>
+          <div className="inline-flex items-center justify-center w-24 h-24 rounded-full mb-4" style={{ background: 'linear-gradient(135deg, #f5a524 0%, #f5a524 100%)' }}>
             <Rocket className="w-12 h-12 text-white" />
           </div>
           <h2 className="text-3xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>
@@ -35,7 +35,7 @@ export default function SmartCityPage() {
         </div>
 
         {/* Vision Statement */}
-        <div className="rounded-2xl p-6" style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)' }}>
+        <div className="rounded-2xl p-6" style={{ background: 'linear-gradient(135deg, #f5a524 0%, #f5a524 100%)' }}>
           <h3 className="text-xl font-bold mb-3 text-white">
             Our Vision
           </h3>
@@ -54,14 +54,14 @@ export default function SmartCityPage() {
             {/* Drone Delivery */}
             <div className="p-5 rounded-2xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
               <div className="flex items-start gap-4 mb-3">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#3b82f6' }}>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#f5a524' }}>
                   <Truck className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1">
                   <h4 className="text-lg font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
                     Autonomous Drone Delivery
                   </h4>
-                  <p className="text-xs mb-2 font-medium" style={{ color: '#3b82f6' }}>LAUNCHING 2027</p>
+                  <p className="text-xs mb-2 font-medium" style={{ color: '#f5a524' }}>LAUNCHING 2027</p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
@@ -83,14 +83,14 @@ export default function SmartCityPage() {
             {/* Smart Home Integration */}
             <div className="p-5 rounded-2xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
               <div className="flex items-start gap-4 mb-3">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#8b5cf6' }}>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#f5a524' }}>
                   <HomeIcon className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1">
                   <h4 className="text-lg font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
                     Smart Home Commerce Hub
                   </h4>
-                  <p className="text-xs mb-2 font-medium" style={{ color: '#8b5cf6' }}>LAUNCHING 2026</p>
+                  <p className="text-xs mb-2 font-medium" style={{ color: '#f5a524' }}>LAUNCHING 2026</p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
@@ -112,14 +112,14 @@ export default function SmartCityPage() {
             {/* AR Try-On */}
             <div className="p-5 rounded-2xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
               <div className="flex items-start gap-4 mb-3">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#ec4899' }}>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#f5a524' }}>
                   <Smartphone className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1">
                   <h4 className="text-lg font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
                     AR Virtual Try-On & Customization
                   </h4>
-                  <p className="text-xs mb-2 font-medium" style={{ color: '#ec4899' }}>BETA AVAILABLE NOW</p>
+                  <p className="text-xs mb-2 font-medium" style={{ color: '#f5a524' }}>BETA AVAILABLE NOW</p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
@@ -141,14 +141,14 @@ export default function SmartCityPage() {
             {/* AI Shopping Assistant */}
             <div className="p-5 rounded-2xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
               <div className="flex items-start gap-4 mb-3">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#10b981' }}>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#2dd4bf' }}>
                   <Cpu className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1">
                   <h4 className="text-lg font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
                     AI-Powered Shopping Assistant
                   </h4>
-                  <p className="text-xs mb-2 font-medium" style={{ color: '#10b981' }}>ACTIVE NOW</p>
+                  <p className="text-xs mb-2 font-medium" style={{ color: '#2dd4bf' }}>ACTIVE NOW</p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
@@ -170,14 +170,14 @@ export default function SmartCityPage() {
             {/* Blockchain Payments */}
             <div className="p-5 rounded-2xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
               <div className="flex items-start gap-4 mb-3">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#f59e0b' }}>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#f5a524' }}>
                   <Shield className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1">
                   <h4 className="text-lg font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
                     Blockchain-Secured Payments
                   </h4>
-                  <p className="text-xs mb-2 font-medium" style={{ color: '#f59e0b' }}>LAUNCHING Q4 2026</p>
+                  <p className="text-xs mb-2 font-medium" style={{ color: '#f5a524' }}>LAUNCHING Q4 2026</p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
@@ -199,14 +199,14 @@ export default function SmartCityPage() {
             {/* Smart Inventory */}
             <div className="p-5 rounded-2xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
               <div className="flex items-start gap-4 mb-3">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#6366f1' }}>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#f5a524' }}>
                   <Package className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1">
                   <h4 className="text-lg font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
                     Smart Inventory Management
                   </h4>
-                  <p className="text-xs mb-2 font-medium" style={{ color: '#6366f1' }}>FOR SELLERS • ACTIVE NOW</p>
+                  <p className="text-xs mb-2 font-medium" style={{ color: '#f5a524' }}>FOR SELLERS • ACTIVE NOW</p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
@@ -234,22 +234,22 @@ export default function SmartCityPage() {
           </h3>
           <div className="grid grid-cols-2 gap-4">
             <div className="text-center p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-primary)' }}>
-              <Users className="w-8 h-8 mx-auto mb-2" style={{ color: '#3b82f6' }} />
+              <Users className="w-8 h-8 mx-auto mb-2" style={{ color: '#f5a524' }} />
               <p className="text-2xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>1M+</p>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Sellers Empowered</p>
             </div>
             <div className="text-center p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-primary)' }}>
-              <TrendingUp className="w-8 h-8 mx-auto mb-2" style={{ color: '#10b981' }} />
+              <TrendingUp className="w-8 h-8 mx-auto mb-2" style={{ color: '#2dd4bf' }} />
               <p className="text-2xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>₦50B+</p>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Transaction Volume</p>
             </div>
             <div className="text-center p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-primary)' }}>
-              <Clock className="w-8 h-8 mx-auto mb-2" style={{ color: '#f59e0b' }} />
+              <Clock className="w-8 h-8 mx-auto mb-2" style={{ color: '#f5a524' }} />
               <p className="text-2xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>15 min</p>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Avg Delivery Time</p>
             </div>
             <div className="text-center p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-primary)' }}>
-              <Star className="w-8 h-8 mx-auto mb-2" style={{ color: '#ec4899' }} />
+              <Star className="w-8 h-8 mx-auto mb-2" style={{ color: '#f5a524' }} />
               <p className="text-2xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>20+</p>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Cities Connected</p>
             </div>
@@ -266,7 +266,7 @@ export default function SmartCityPage() {
           </p>
           <div className="space-y-2 text-left mb-4">
             <div className="flex items-start gap-2">
-              <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: '#10b981' }}>
+              <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: '#2dd4bf' }}>
                 <div className="w-2 h-2 rounded-full bg-white" />
               </div>
               <p className="text-sm" style={{ color: 'var(--text-primary)' }}>
@@ -274,7 +274,7 @@ export default function SmartCityPage() {
               </p>
             </div>
             <div className="flex items-start gap-2">
-              <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: '#3b82f6' }}>
+              <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: '#f5a524' }}>
                 <div className="w-2 h-2 rounded-full bg-white" />
               </div>
               <p className="text-sm" style={{ color: 'var(--text-primary)' }}>
@@ -282,7 +282,7 @@ export default function SmartCityPage() {
               </p>
             </div>
             <div className="flex items-start gap-2">
-              <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: '#f59e0b' }}>
+              <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: '#f5a524' }}>
                 <div className="w-2 h-2 rounded-full bg-white" />
               </div>
               <p className="text-sm" style={{ color: 'var(--text-primary)' }}>
@@ -303,39 +303,39 @@ export default function SmartCityPage() {
           <div className="space-y-3">
             <div className="flex gap-3">
               <div className="flex flex-col items-center">
-                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#10b981' }} />
+                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#2dd4bf' }} />
                 <div className="w-0.5 flex-1" style={{ backgroundColor: 'var(--border-color)' }} />
               </div>
               <div className="flex-1 pb-4">
                 <div className="flex items-center gap-2 mb-1">
                   <p className="font-bold" style={{ color: 'var(--text-primary)' }}>2026 Q1-Q2</p>
-                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#10b981', color: 'white' }}>ACTIVE</span>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#2dd4bf', color: 'white' }}>ACTIVE</span>
                 </div>
                 <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>AI shopping assistant, smart inventory, advanced analytics</p>
               </div>
             </div>
             <div className="flex gap-3">
               <div className="flex flex-col items-center">
-                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#3b82f6' }} />
+                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#f5a524' }} />
                 <div className="w-0.5 flex-1" style={{ backgroundColor: 'var(--border-color)' }} />
               </div>
               <div className="flex-1 pb-4">
                 <div className="flex items-center gap-2 mb-1">
                   <p className="font-bold" style={{ color: 'var(--text-primary)' }}>2026 Q3-Q4</p>
-                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#3b82f6', color: 'white' }}>IN PROGRESS</span>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#f5a524', color: '#1a1203' }}>IN PROGRESS</span>
                 </div>
                 <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Smart home integration, blockchain payments, AR try-on v2</p>
               </div>
             </div>
             <div className="flex gap-3">
               <div className="flex flex-col items-center">
-                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#8b5cf6' }} />
+                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#f5a524' }} />
                 <div className="w-0.5 flex-1" style={{ backgroundColor: 'var(--border-color)' }} />
               </div>
               <div className="flex-1 pb-4">
                 <div className="flex items-center gap-2 mb-1">
                   <p className="font-bold" style={{ color: 'var(--text-primary)' }}>2027 Q1-Q2</p>
-                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#8b5cf6', color: 'white' }}>PLANNED</span>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#f5a524', color: '#1a1203' }}>PLANNED</span>
                 </div>
                 <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Drone delivery pilot (Lagos, Abuja), autonomous logistics hubs</p>
               </div>

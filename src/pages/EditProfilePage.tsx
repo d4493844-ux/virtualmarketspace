@@ -136,7 +136,7 @@ export default function EditProfilePage() {
           onClick={handleSave}
           disabled={loading}
           className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-[13px]"
-          style={{ background: saved ? 'rgba(16,185,129,0.12)' : 'var(--brand)', color: saved ? '#059669' : 'white' }}
+          style={{ background: saved ? 'rgba(45,212,191,0.12)' : 'var(--brand)', color: saved ? '#14b8a6' : 'white' }}
         >
           {loading ? <Loader className="w-3.5 h-3.5 animate-spin" /> : saved ? <CheckCircle className="w-3.5 h-3.5" /> : <Save className="w-3.5 h-3.5" />}
           {loading ? 'Saving...' : saved ? 'Saved!' : 'Save'}
@@ -172,7 +172,7 @@ export default function EditProfilePage() {
             <button
               onClick={() => fileRef.current?.click()}
               className="absolute -bottom-2 -right-2 w-9 h-9 rounded-full flex items-center justify-center"
-              style={{ background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', boxShadow: '0 4px 12px rgba(59,130,246,0.4)' }}
+              style={{ background: 'linear-gradient(135deg, #f5a524, #d98a0b)', boxShadow: '0 4px 12px rgba(245,165,36,0.4)' }}
             >
               <Camera className="w-4 h-4 text-white" />
             </button>

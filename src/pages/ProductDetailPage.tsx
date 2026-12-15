@@ -204,7 +204,7 @@ export default function ProductDetailPage() {
               <p className="font-semibold text-sm truncate" style={{ color: 'var(--text-primary)' }}>
                 {product.seller?.display_name}
               </p>
-              {product.seller?.is_verified && <BadgeCheck size={14} className="text-blue-500 flex-shrink-0" />}
+              {product.seller?.is_verified && <BadgeCheck size={14} className="text-amber-500 flex-shrink-0" />}
             </div>
             {product.seller?.location && (
               <div className="flex items-center gap-1 mt-0.5">
@@ -224,7 +224,7 @@ export default function ProductDetailPage() {
           <p className="text-2xl font-extrabold" style={{ color: 'var(--text-primary)' }}>₦{product.price?.toLocaleString()}</p>
           <span
             className="px-2.5 py-0.5 rounded-full text-xs font-semibold"
-            style={{ backgroundColor: product.stock > 0 ? '#d1fae5' : '#fee2e2', color: product.stock > 0 ? '#065f46' : '#b91c1c' }}
+            style={{ backgroundColor: product.stock > 0 ? 'rgba(45,212,191,0.14)' : 'rgba(239,68,68,0.14)', color: product.stock > 0 ? '#2dd4bf' : '#f87171' }}
           >
             {product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}
           </span>
@@ -260,7 +260,7 @@ export default function ProductDetailPage() {
           onClick={() => { if (product.stock > 0) setShowOfferModal(true); }}
           disabled={product.stock === 0}
           className="flex-1 py-3.5 rounded-full font-bold flex items-center justify-center gap-2 text-sm disabled:opacity-40"
-          style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}
+          style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)' }}
         >
           <ShoppingBag className="w-4 h-4" />
           Make Offer
@@ -329,7 +329,7 @@ export default function ProductDetailPage() {
                     onClick={handleSendOffer}
                     disabled={!offerAmount || sendingOffer}
                     className="w-full py-3.5 rounded-xl font-bold text-sm disabled:opacity-40"
-                    style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}
+                    style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)' }}
                   >
                     {sendingOffer ? 'Sending…' : 'Send Offer via Message'}
                   </button>

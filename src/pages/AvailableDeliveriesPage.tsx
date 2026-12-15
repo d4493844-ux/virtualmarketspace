@@ -20,7 +20,7 @@ type DeliveryRequest = {
 };
 
 const WEIGHT_COLORS: Record<string, string> = {
-  small: '#22c55e', medium: '#f59e0b', heavy: '#ef4444',
+  small: '#2dd4bf', medium: '#f5a524', heavy: '#ef4444',
 };
 
 export default function AvailableDeliveriesPage() {
@@ -151,14 +151,14 @@ export default function AvailableDeliveriesPage() {
             </span>
           )}
         </div>
-        <p className="text-lg font-black" style={{ color: '#3b82f6' }}>₦{Number(req.delivery_fee).toLocaleString()}</p>
+        <p className="text-lg font-black" style={{ color: '#f5a524' }}>₦{Number(req.delivery_fee).toLocaleString()}</p>
       </div>
 
       <div className="p-4 space-y-3">
         {/* Route */}
         <div className="space-y-2">
           <div className="flex items-start gap-2">
-            <div className="w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500" />
+            <div className="w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-teal-500" />
             <div>
               <p className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>PICKUP</p>
               <p className="text-sm" style={{ color: 'var(--text-primary)' }}>{req.pickup_address}</p>
@@ -188,7 +188,7 @@ export default function AvailableDeliveriesPage() {
         {!isMine ? (
           <button onClick={() => acceptDelivery(req)} disabled={accepting === req.id}
             className="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2"
-            style={{ backgroundColor: '#22c55e', color: 'white', opacity: accepting === req.id ? 0.6 : 1 }}>
+            style={{ backgroundColor: '#2dd4bf', color: 'white', opacity: accepting === req.id ? 0.6 : 1 }}>
             {accepting === req.id ? <Loader className="w-4 h-4 animate-spin" /> : <Bike className="w-4 h-4" />}
             {accepting === req.id ? 'Accepting…' : 'Accept Delivery'}
           </button>
@@ -197,14 +197,14 @@ export default function AvailableDeliveriesPage() {
             {req.status === 'accepted' && (
               <button onClick={() => markPickedUp(req)}
                 className="flex-1 py-2.5 rounded-xl font-bold text-sm"
-                style={{ backgroundColor: '#f59e0b', color: 'white' }}>
+                style={{ backgroundColor: '#f5a524', color: '#1a1203' }}>
                 Picked Up ✓
               </button>
             )}
             {req.status === 'picked_up' && (
               <button onClick={() => markDelivered(req)}
                 className="flex-1 py-2.5 rounded-xl font-bold text-sm"
-                style={{ backgroundColor: '#22c55e', color: 'white' }}>
+                style={{ backgroundColor: '#2dd4bf', color: 'white' }}>
                 Mark Delivered ✓
               </button>
             )}
@@ -239,7 +239,7 @@ export default function AvailableDeliveriesPage() {
         {[{k:'available',l:`Available (${requests.length})`},{k:'mine',l:`My Deliveries (${myDeliveries.length})`}].map(({k,l}) => (
           <button key={k} onClick={() => setTab(k as any)}
             className="flex-1 py-3 text-sm font-semibold"
-            style={{ color: tab === k ? '#3b82f6' : 'var(--text-secondary)', borderBottom: tab === k ? '2px solid #3b82f6' : '2px solid transparent' }}>
+            style={{ color: tab === k ? '#f5a524' : 'var(--text-secondary)', borderBottom: tab === k ? '2px solid #f5a524' : '2px solid transparent' }}>
             {l}
           </button>
         ))}
@@ -248,7 +248,7 @@ export default function AvailableDeliveriesPage() {
       <div className="p-4">
         {loading ? (
           <div className="flex justify-center pt-12">
-            <Loader className="w-7 h-7 animate-spin" style={{ color: '#3b82f6' }} />
+            <Loader className="w-7 h-7 animate-spin" style={{ color: '#f5a524' }} />
           </div>
         ) : tab === 'available' ? (
           requests.length === 0 ? (

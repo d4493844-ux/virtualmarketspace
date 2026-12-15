@@ -155,7 +155,7 @@ export default function RiderDashboardPage() {
         </button>
         <h1 className="text-lg font-bold flex-1" style={{ color: 'var(--text-primary)' }}>Rider Dashboard</h1>
         <button onClick={toggleAvailability} className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold"
-          style={{ backgroundColor: isAvailable ? '#22c55e20' : '#ef444420', color: isAvailable ? '#22c55e' : '#ef4444' }}>
+          style={{ backgroundColor: isAvailable ? '#2dd4bf20' : '#ef444420', color: isAvailable ? '#2dd4bf' : '#ef4444' }}>
           {isAvailable ? <ToggleRight className="w-4 h-4" /> : <ToggleLeft className="w-4 h-4" />}
           {isAvailable ? 'Available' : 'Offline'}
         </button>
@@ -164,7 +164,7 @@ export default function RiderDashboardPage() {
       <div className="p-4 space-y-4">
         {/* GPS Status */}
         <div className="rounded-2xl p-4 flex items-center gap-3" style={{ backgroundColor: 'var(--bg-secondary)' }}>
-          <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: currentLocation ? '#22c55e20' : '#f59e0b20', color: currentLocation ? '#22c55e' : '#f59e0b' }}>
+          <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: currentLocation ? '#2dd4bf20' : '#f5a52420', color: currentLocation ? '#2dd4bf' : '#f5a524' }}>
             {locationLoading ? <Loader className="w-5 h-5 animate-spin" /> : <Navigation className="w-5 h-5" />}
           </div>
           <div>
@@ -175,15 +175,15 @@ export default function RiderDashboardPage() {
               {currentLocation ? `${currentLocation.lat.toFixed(5)}, ${currentLocation.lng.toFixed(5)}` : 'Enable location permissions'}
             </p>
           </div>
-          {currentLocation && <span className="ml-auto w-2 h-2 rounded-full bg-green-500 animate-pulse" />}
+          {currentLocation && <span className="ml-auto w-2 h-2 rounded-full bg-teal-500 animate-pulse" />}
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-3">
           {[
-            { label: 'Active Orders', value: activeOrders.length, color: '#3b82f6' },
-            { label: 'Delivered Today', value: completedToday, color: '#22c55e' },
-            { label: "Today's Earnings", value: `₦${earnings.toLocaleString()}`, color: '#f59e0b' },
+            { label: 'Active Orders', value: activeOrders.length, color: '#f5a524' },
+            { label: 'Delivered Today', value: completedToday, color: '#2dd4bf' },
+            { label: "Today's Earnings", value: `₦${earnings.toLocaleString()}`, color: '#f5a524' },
           ].map(stat => (
             <div key={stat.label} className="rounded-2xl p-3 text-center" style={{ backgroundColor: 'var(--bg-secondary)' }}>
               <p className="text-xl font-black" style={{ color: stat.color }}>{stat.value}</p>
@@ -196,7 +196,7 @@ export default function RiderDashboardPage() {
         <h3 className="font-bold text-sm" style={{ color: 'var(--text-primary)' }}>Active Deliveries</h3>
         {loading ? (
           <div className="flex items-center justify-center py-8">
-            <Loader className="w-6 h-6 animate-spin" style={{ color: '#3b82f6' }} />
+            <Loader className="w-6 h-6 animate-spin" style={{ color: '#f5a524' }} />
           </div>
         ) : activeOrders.length === 0 ? (
           <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: 'var(--bg-secondary)' }}>
@@ -217,18 +217,18 @@ export default function RiderDashboardPage() {
                     <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>From: {order.seller?.display_name}</p>
                   </div>
                   <span className="px-2 py-1 rounded-full text-xs font-bold"
-                    style={{ backgroundColor: order.status === 'shipped' ? '#22c55e20' : '#f59e0b20', color: order.status === 'shipped' ? '#22c55e' : '#f59e0b' }}>
+                    style={{ backgroundColor: order.status === 'shipped' ? '#2dd4bf20' : '#f5a52420', color: order.status === 'shipped' ? '#2dd4bf' : '#f5a524' }}>
                     {order.status === 'shipped' ? 'In Transit' : 'Assigned'}
                   </span>
                 </div>
 
                 <div className="flex items-start gap-2 mb-3 p-2 rounded-xl" style={{ backgroundColor: 'var(--bg-tertiary)' }}>
-                  <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#3b82f6' }} />
+                  <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#f5a524' }} />
                   <p className="text-xs" style={{ color: 'var(--text-primary)' }}>{order.delivery_address || 'Address not set'}</p>
                 </div>
 
                 {order.buyer_phone && (
-                  <a href={`tel:${order.buyer_phone}`} className="flex items-center gap-2 mb-3 text-sm" style={{ color: '#22c55e' }}>
+                  <a href={`tel:${order.buyer_phone}`} className="flex items-center gap-2 mb-3 text-sm" style={{ color: '#2dd4bf' }}>
                     <Phone className="w-4 h-4" />
                     <span>Call buyer: {order.buyer_phone}</span>
                   </a>
@@ -238,14 +238,14 @@ export default function RiderDashboardPage() {
                   {order.status === 'assigned' && (
                     <button onClick={() => markPickedUp(order.id)}
                       className="flex-1 py-2.5 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-1"
-                      style={{ backgroundColor: '#f59e0b' }}>
+                      style={{ backgroundColor: '#f5a524' }}>
                       <Package className="w-4 h-4" /> Picked Up
                     </button>
                   )}
                   {order.status === 'shipped' && (
                     <button onClick={() => markDelivered(order)}
                       className="flex-1 py-2.5 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-1"
-                      style={{ backgroundColor: '#22c55e' }}>
+                      style={{ backgroundColor: '#2dd4bf' }}>
                       <CheckCircle className="w-4 h-4" /> Mark Delivered
                     </button>
                   )}

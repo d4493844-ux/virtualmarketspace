@@ -172,7 +172,7 @@ export default function AddressBookPage() {
           </button>
           <h1 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>Address Book</h1>
         </div>
-        <button onClick={() => setShowAddForm(true)} className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#3b82f6' }}>
+        <button onClick={() => setShowAddForm(true)} className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#f5a524' }}>
           <Plus className="w-5 h-5 text-white" />
         </button>
       </div>
@@ -183,15 +183,15 @@ export default function AddressBookPage() {
             <MapPin className="w-12 h-12 mx-auto mb-3" style={{ color: 'var(--text-secondary)' }} />
             <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>No Saved Addresses</p>
             <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>Add a delivery address to get started</p>
-            <button onClick={() => setShowAddForm(true)} className="px-6 py-2 rounded-full font-medium" style={{ backgroundColor: '#3b82f6', color: 'white' }}>
+            <button onClick={() => setShowAddForm(true)} className="px-6 py-2 rounded-full font-medium" style={{ backgroundColor: '#f5a524', color: '#1a1203' }}>
               Add Address
             </button>
           </div>
         ) : (
           addresses.map((addr) => (
-            <div key={addr.id} className="rounded-2xl p-4" style={{ backgroundColor: 'var(--bg-secondary)', border: addr.is_default ? '2px solid #3b82f6' : 'none' }}>
+            <div key={addr.id} className="rounded-2xl p-4" style={{ backgroundColor: 'var(--bg-secondary)', border: addr.is_default ? '2px solid #f5a524' : 'none' }}>
               {addr.is_default && (
-                <div className="inline-block px-2 py-1 rounded-full text-xs font-medium mb-2" style={{ backgroundColor: '#3b82f6', color: 'white' }}>DEFAULT</div>
+                <div className="inline-block px-2 py-1 rounded-full text-xs font-medium mb-2" style={{ backgroundColor: '#f5a524', color: '#1a1203' }}>DEFAULT</div>
               )}
               <div className="flex items-start gap-3 mb-3">
                 <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
@@ -258,7 +258,7 @@ export default function AddressBookPage() {
                       onClick={() => setFormData({...formData, type})}
                       className="flex-1 py-2 rounded-lg text-sm font-medium capitalize"
                       style={{
-                        backgroundColor: formData.type === type ? '#3b82f6' : 'var(--bg-secondary)',
+                        backgroundColor: formData.type === type ? '#f5a524' : 'var(--bg-secondary)',
                         color: formData.type === type ? 'white' : 'var(--text-primary)',
                       }}
                     >
@@ -355,8 +355,8 @@ export default function AddressBookPage() {
                 disabled={saving}
                 className="w-full py-4 rounded-xl font-medium text-base"
                 style={{ 
-                  backgroundColor: '#3b82f6', 
-                  color: 'white',
+                  backgroundColor: '#f5a524', 
+                  color: '#1a1203',
                   opacity: saving ? 0.6 : 1
                 }}
               >

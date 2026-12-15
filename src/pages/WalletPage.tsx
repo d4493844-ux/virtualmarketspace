@@ -328,7 +328,7 @@ export default function WalletPage() {
   };
 
   const txIsCredit = (type: string) => type === 'deposit' || type === 'payment_received';
-  const txColor    = (type: string) => txIsCredit(type) ? '#22c55e' : '#ef4444';
+  const txColor    = (type: string) => txIsCredit(type) ? '#2dd4bf' : '#ef4444';
   const txPrefix   = (type: string) => txIsCredit(type) ? '+' : '-';
 
   const withdrawAmt    = parseFloat(withdrawAmount) || 0;
@@ -336,7 +336,7 @@ export default function WalletPage() {
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <Loader className="w-7 h-7 animate-spin" style={{ color: '#3b82f6' }} />
+      <Loader className="w-7 h-7 animate-spin" style={{ color: '#f5a524' }} />
     </div>
   );
 
@@ -361,7 +361,7 @@ export default function WalletPage() {
 
         {/* Balance card */}
         <div className="rounded-3xl p-6 text-center"
-          style={{ background: 'linear-gradient(135deg,#1e3a8a,#1d4ed8,#3b82f6)', boxShadow: '0 8px 32px rgba(59,130,246,0.3)' }}>
+          style={{ background: 'linear-gradient(135deg,#f5a524,#d98a0b,#f5a524)', boxShadow: '0 8px 32px rgba(245,165,36,0.3)' }}>
           <Wallet className="w-8 h-8 text-white/60 mx-auto mb-2" />
           <p className="text-white/70 text-sm mb-1">Available Balance</p>
           <p className="text-4xl font-black text-white">₦{balance.toLocaleString()}</p>
@@ -371,9 +371,9 @@ export default function WalletPage() {
         {/* Actions */}
         <div className="grid grid-cols-3 gap-3">
           {[
-            { label: 'Add Money', icon: <Plus className="w-5 h-5" />,     action: () => setModal('deposit'),  color: '#22c55e' },
-            { label: 'Transfer',  icon: <Send className="w-5 h-5" />,      action: () => setModal('transfer'), color: '#3b82f6' },
-            { label: 'Withdraw',  icon: <Building2 className="w-5 h-5" />, action: () => setModal('withdraw'), color: '#f59e0b' },
+            { label: 'Add Money', icon: <Plus className="w-5 h-5" />,     action: () => setModal('deposit'),  color: '#2dd4bf' },
+            { label: 'Transfer',  icon: <Send className="w-5 h-5" />,      action: () => setModal('transfer'), color: '#f5a524' },
+            { label: 'Withdraw',  icon: <Building2 className="w-5 h-5" />, action: () => setModal('withdraw'), color: '#f5a524' },
           ].map(btn => (
             <button key={btn.label} onClick={btn.action}
               className="rounded-2xl p-4 flex flex-col items-center gap-2"
@@ -405,7 +405,7 @@ export default function WalletPage() {
                   <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: 'var(--bg-tertiary)' }}>
                     {txIsCredit(tx.type)
-                      ? <ArrowDownLeft className="w-4 h-4 text-green-500" />
+                      ? <ArrowDownLeft className="w-4 h-4 text-teal-500" />
                       : <ArrowUpRight  className="w-4 h-4 text-red-500"   />}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -419,7 +419,7 @@ export default function WalletPage() {
                       })}
                       {' · '}
                       <span style={{
-                        color: tx.status === 'pending' ? '#f59e0b' : tx.status === 'completed' ? '#22c55e' : 'var(--text-secondary)',
+                        color: tx.status === 'pending' ? '#f5a524' : tx.status === 'completed' ? '#2dd4bf' : 'var(--text-secondary)',
                         textTransform: 'capitalize',
                       }}>
                         {tx.status}
@@ -457,7 +457,7 @@ export default function WalletPage() {
                 <button key={a} onClick={() => setDepositAmount(String(a))}
                   className="py-2 rounded-xl text-sm font-bold"
                   style={{
-                    backgroundColor: depositAmount === String(a) ? '#3b82f6' : 'var(--bg-secondary)',
+                    backgroundColor: depositAmount === String(a) ? '#f5a524' : 'var(--bg-secondary)',
                     color: depositAmount === String(a) ? 'white' : 'var(--text-primary)',
                   }}>
                   ₦{a.toLocaleString()}
@@ -471,7 +471,7 @@ export default function WalletPage() {
             <button onClick={handleDeposit}
               disabled={depositLoading || !depositAmount}
               className="w-full py-4 rounded-2xl font-bold text-white flex items-center justify-center gap-2"
-              style={{ backgroundColor: '#22c55e', opacity: (depositLoading || !depositAmount) ? 0.6 : 1 }}>
+              style={{ backgroundColor: '#2dd4bf', opacity: (depositLoading || !depositAmount) ? 0.6 : 1 }}>
               {depositLoading
                 ? <><Loader className="w-5 h-5 animate-spin" /> Processing…</>
                 : <>Pay ₦{parseFloat(depositAmount || '0').toLocaleString()} with Paystack</>}
@@ -499,7 +499,7 @@ export default function WalletPage() {
                 style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)' }} />
               <button onClick={searchUser} disabled={transferSearchLoading}
                 className="px-4 py-3 rounded-2xl font-bold text-white"
-                style={{ backgroundColor: '#3b82f6' }}>
+                style={{ backgroundColor: '#f5a524' }}>
                 {transferSearchLoading ? <Loader className="w-5 h-5 animate-spin" /> : 'Find'}
               </button>
             </div>
@@ -516,7 +516,7 @@ export default function WalletPage() {
                   <p className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>{transferUser.display_name}</p>
                   <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{transferUser.email}</p>
                 </div>
-                <CheckCircle className="w-5 h-5 text-green-500 ml-auto" />
+                <CheckCircle className="w-5 h-5 text-teal-500 ml-auto" />
               </div>
             )}
             <input type="number" placeholder="Amount (₦)" value={transferAmount}
@@ -533,7 +533,7 @@ export default function WalletPage() {
             <button onClick={handleTransfer}
               disabled={transferLoading || !transferUser || !transferAmount}
               className="w-full py-4 rounded-2xl font-bold text-white flex items-center justify-center gap-2"
-              style={{ backgroundColor: '#3b82f6', opacity: (transferLoading || !transferUser || !transferAmount) ? 0.6 : 1 }}>
+              style={{ backgroundColor: '#f5a524', opacity: (transferLoading || !transferUser || !transferAmount) ? 0.6 : 1 }}>
               {transferLoading
                 ? <><Loader className="w-5 h-5 animate-spin" /> Sending…</>
                 : <><Send className="w-5 h-5" /> Send Money</>}
@@ -561,7 +561,7 @@ export default function WalletPage() {
               </p>
               <button onClick={() => setModal('charges')}
                 className="flex items-center gap-1 text-xs font-semibold"
-                style={{ color: '#3b82f6', background: 'none', border: 'none', cursor: 'pointer' }}>
+                style={{ color: '#f5a524', background: 'none', border: 'none', cursor: 'pointer' }}>
                 <Info size={13} /> View charges
               </button>
             </div>
@@ -575,14 +575,14 @@ export default function WalletPage() {
                 <div className="flex justify-between text-xs" style={{ color: 'var(--text-secondary)' }}>
                   <span>Withdrawal amount</span><span>₦{withdrawAmt.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between text-xs" style={{ color: '#f59e0b' }}>
+                <div className="flex justify-between text-xs" style={{ color: '#f5a524' }}>
                   <span>Processing fee</span><span>₦{withdrawCharge.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-sm font-bold border-t pt-1"
                   style={{ borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}>
                   <span>Total deducted</span><span>₦{(withdrawAmt + withdrawCharge).toLocaleString()}</span>
                 </div>
-                <p className="text-xs" style={{ color: '#22c55e' }}>
+                <p className="text-xs" style={{ color: '#2dd4bf' }}>
                   You receive: ₦{withdrawAmt.toLocaleString()} in your bank
                 </p>
               </div>
@@ -603,7 +603,7 @@ export default function WalletPage() {
               disabled={withdrawLoading || !withdrawAmount || !bankName || !accountNumber || !accountName}
               className="w-full py-4 rounded-2xl font-bold text-white flex items-center justify-center gap-2"
               style={{
-                backgroundColor: '#f59e0b',
+                backgroundColor: '#f5a524',
                 opacity: (withdrawLoading || !withdrawAmount || !bankName || !accountNumber || !accountName) ? 0.6 : 1,
               }}>
               {withdrawLoading
@@ -640,13 +640,13 @@ export default function WalletPage() {
                   style={{
                     borderTop: '1px solid var(--border-color)',
                     backgroundColor: withdrawAmt >= tier.min && withdrawAmt <= tier.max
-                      ? 'rgba(59,130,246,0.08)' : 'transparent',
+                      ? 'rgba(245,165,36,0.08)' : 'transparent',
                   }}>
                   <span className="text-sm" style={{ color: 'var(--text-primary)' }}>
                     {tier.min.toLocaleString()} – {tier.max.toLocaleString()}
                   </span>
                   <span className="text-sm font-bold text-right"
-                    style={{ color: withdrawAmt >= tier.min && withdrawAmt <= tier.max ? '#3b82f6' : 'var(--text-primary)' }}>
+                    style={{ color: withdrawAmt >= tier.min && withdrawAmt <= tier.max ? '#f5a524' : 'var(--text-primary)' }}>
                     {tier.charge.toLocaleString()}
                   </span>
                 </div>
@@ -658,7 +658,7 @@ export default function WalletPage() {
             </div>
             <button onClick={() => setModal('withdraw')}
               className="w-full mt-4 py-3 rounded-2xl font-bold text-sm"
-              style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}>
+              style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)' }}>
               Got it
             </button>
           </div>

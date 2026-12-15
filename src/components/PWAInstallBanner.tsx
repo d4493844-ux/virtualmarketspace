@@ -60,7 +60,7 @@ export default function PWAInstallBanner() {
       <button
         onClick={handleInstall}
         style={{
-          background: '#fff', color: '#0a0a0a',
+          background: 'var(--bg-secondary)', color: '#0a0a0a',
           border: 'none', borderRadius: 10, padding: '8px 14px',
           fontSize: 13, fontWeight: 700, cursor: 'pointer',
           display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0,

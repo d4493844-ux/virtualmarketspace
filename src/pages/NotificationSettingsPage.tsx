@@ -142,8 +142,8 @@ export default function NotificationSettingsPage() {
           disabled={saving}
           className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-[13px]"
           style={{
-            background: saved ? 'rgba(16,185,129,0.12)' : 'var(--brand)',
-            color: saved ? '#059669' : 'white',
+            background: saved ? 'rgba(45,212,191,0.12)' : 'var(--brand)',
+            color: saved ? '#14b8a6' : 'white',
           }}
         >
           {saving ? <Loader className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
@@ -156,7 +156,7 @@ export default function NotificationSettingsPage() {
         <div className="mx-4 card overflow-hidden">
           <NotifRow
             icon={<Smartphone className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #3b82f6, #1d4ed8)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Push Notifications"
             subtitle="Alerts on your device"
             enabled={settings.push_notifications}
@@ -164,7 +164,7 @@ export default function NotificationSettingsPage() {
           />
           <NotifRow
             icon={<Mail className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #8b5cf6, #6d28d9)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Email Notifications"
             subtitle="Updates to your inbox"
             enabled={settings.email_notifications}
@@ -172,7 +172,7 @@ export default function NotificationSettingsPage() {
           />
           <NotifRow
             icon={<MessageSquare className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #10b981, #059669)"
+            iconBg="linear-gradient(135deg, #2dd4bf, #14b8a6)"
             title="SMS Notifications"
             subtitle="Text messages (charges may apply)"
             enabled={settings.sms_notifications}
@@ -193,7 +193,7 @@ export default function NotificationSettingsPage() {
           />
           <NotifRow
             icon={<MessageSquare className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #f59e0b, #d97706)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Comments"
             subtitle="When someone comments on your post"
             enabled={settings.comments}
@@ -209,7 +209,7 @@ export default function NotificationSettingsPage() {
           />
           <NotifRow
             icon={<Mail className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #6366f1, #4f46e5)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Messages"
             subtitle="When you receive a message"
             enabled={settings.messages}
@@ -222,7 +222,7 @@ export default function NotificationSettingsPage() {
         <div className="mx-4 card overflow-hidden">
           <NotifRow
             icon={<ShoppingBag className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #10b981, #059669)"
+            iconBg="linear-gradient(135deg, #2dd4bf, #14b8a6)"
             title="Order Updates"
             subtitle="Shipping and delivery status"
             enabled={settings.order_updates}
@@ -230,7 +230,7 @@ export default function NotificationSettingsPage() {
           />
           <NotifRow
             icon={<TrendingUp className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #f59e0b, #d97706)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Product Updates"
             subtitle="Price drops and restock alerts"
             enabled={settings.product_updates}

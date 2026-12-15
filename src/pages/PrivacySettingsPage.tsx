@@ -129,7 +129,7 @@ export default function PrivacySettingsPage() {
           onClick={handleSave}
           disabled={saving}
           className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-[13px]"
-          style={{ background: saved ? 'rgba(16,185,129,0.12)' : 'var(--brand)', color: saved ? '#059669' : 'white' }}
+          style={{ background: saved ? 'rgba(45,212,191,0.12)' : 'var(--brand)', color: saved ? '#14b8a6' : 'white' }}
         >
           {saving ? <Loader className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
           {saving ? 'Saving...' : saved ? 'Saved ✓' : 'Save'}
@@ -141,7 +141,7 @@ export default function PrivacySettingsPage() {
         <div className="mx-4 card overflow-hidden">
           <PrivacyRow
             icon={<Globe className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #3b82f6, #1d4ed8)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Public Profile"
             subtitle="Anyone can discover and view your profile"
             enabled={settings.profile_visibility}
@@ -149,7 +149,7 @@ export default function PrivacySettingsPage() {
           />
           <PrivacyRow
             icon={<Eye className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #8b5cf6, #6d28d9)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Show Activity Status"
             subtitle="Let others see when you're online"
             enabled={settings.show_activity}
@@ -157,7 +157,7 @@ export default function PrivacySettingsPage() {
           />
           <PrivacyRow
             icon={<MessageSquare className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #10b981, #059669)"
+            iconBg="linear-gradient(135deg, #2dd4bf, #14b8a6)"
             title="Allow Messages"
             subtitle="Let anyone send you direct messages"
             enabled={settings.allow_messages}
@@ -170,7 +170,7 @@ export default function PrivacySettingsPage() {
         <div className="mx-4 card overflow-hidden">
           <PrivacyRow
             icon={<Mail className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #f59e0b, #d97706)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Show Email Address"
             subtitle="Visible on your public profile"
             enabled={settings.show_email}
@@ -191,7 +191,7 @@ export default function PrivacySettingsPage() {
         <div className="mx-4 card overflow-hidden">
           <PrivacyRow
             icon={<UserCheck className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #6366f1, #4f46e5)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Show Followers List"
             subtitle="Others can see who follows you"
             enabled={settings.show_followers}
@@ -199,7 +199,7 @@ export default function PrivacySettingsPage() {
           />
           <PrivacyRow
             icon={<Users className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #ec4899, #db2777)"
+            iconBg="linear-gradient(135deg, #f5a524, #db2777)"
             title="Show Following List"
             subtitle="Others can see who you follow"
             enabled={settings.show_following}
@@ -211,7 +211,7 @@ export default function PrivacySettingsPage() {
         <div className="mx-4 mt-3">
           <div
             className="card p-4 flex gap-3"
-            style={{ background: 'rgba(59,130,246,0.06)', border: '1px solid rgba(59,130,246,0.15)' }}
+            style={{ background: 'rgba(245,165,36,0.06)', border: '1px solid rgba(245,165,36,0.15)' }}
           >
             <Lock className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: 'var(--brand)' }} />
             <p className="text-[12px]" style={{ color: 'var(--text-secondary)' }}>

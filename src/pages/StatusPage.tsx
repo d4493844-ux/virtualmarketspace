@@ -23,13 +23,13 @@ type Status = {
 };
 
 const BG_COLORS = [
-  { bg: '#1e3a8a', text: '#ffffff' },
-  { bg: '#065f46', text: '#ffffff' },
+  { bg: '#f5a524', text: '#ffffff' },
+  { bg: '#2dd4bf', text: '#ffffff' },
   { bg: '#7c2d12', text: '#ffffff' },
   { bg: '#581c87', text: '#ffffff' },
   { bg: '#0f172a', text: '#ffffff' },
   { bg: '#ffffff', text: '#0f172a' },
-  { bg: '#fef3c7', text: '#78350f' },
+  { bg: 'rgba(245,165,36,0.14)', text: '#78350f' },
   { bg: '#f0fdf4', text: '#14532d' },
 ];
 
@@ -266,7 +266,7 @@ export default function StatusPage() {
           </div>
           <button onClick={handlePost} disabled={posting}
             style={{ width: 36, height: 36, borderRadius: '50%', backgroundColor: posting ? 'rgba(255,255,255,0.3)' : 'white', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: posting ? 'not-allowed' : 'pointer' }}>
-            {posting ? <Loader style={{ width: 16, height: 16, color: '#0f172a' }} /> : <Send style={{ width: 16, height: 16, color: '#0f172a' }} />}
+            {posting ? <Loader style={{ width: 16, height: 16, color: 'var(--text-primary)' }} /> : <Send style={{ width: 16, height: 16, color: 'var(--text-primary)' }} />}
           </button>
         </div>
 
@@ -303,7 +303,7 @@ export default function StatusPage() {
                       transition: 'all 0.2s',
                     }}
                   >
-                    {recording ? <MicOff style={{ width: 40, height: 40, color: 'white' }} /> : <Mic style={{ width: 40, height: 40, color: '#0f172a' }} />}
+                    {recording ? <MicOff style={{ width: 40, height: 40, color: 'white' }} /> : <Mic style={{ width: 40, height: 40, color: 'var(--text-primary)' }} />}
                   </button>
                   <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14, textAlign: 'center' }}>
                     {recording ? `🔴 Recording… ${recordingSeconds}s (release to stop)` : 'Hold to record a voice note'}
@@ -313,7 +313,7 @@ export default function StatusPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
                   <button onClick={togglePlay}
                     style={{ width: 80, height: 80, borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.9)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-                    {playing ? <Pause style={{ width: 32, height: 32, color: '#0f172a' }} /> : <Play style={{ width: 32, height: 32, color: '#0f172a' }} />}
+                    {playing ? <Pause style={{ width: 32, height: 32, color: 'var(--text-primary)' }} /> : <Play style={{ width: 32, height: 32, color: 'var(--text-primary)' }} />}
                   </button>
                   <audio ref={audioRef} src={audioUrl} onEnded={() => setPlaying(false)} />
                   <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14 }}>🎙️ {recordingSeconds}s voice note</p>
@@ -351,7 +351,7 @@ export default function StatusPage() {
         <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 16 }}>No active status</p>
         {isOwnStatus && (
           <button onClick={() => setShowCreate(true)}
-            style={{ padding: '12px 24px', borderRadius: 50, backgroundColor: '#3b82f6', color: 'white', border: 'none', fontWeight: 700, cursor: 'pointer', fontSize: 15 }}>
+            style={{ padding: '12px 24px', borderRadius: 50, backgroundColor: '#f5a524', color: '#1a1203', border: 'none', fontWeight: 700, cursor: 'pointer', fontSize: 15 }}>
             Create Status
           </button>
         )}
@@ -378,7 +378,7 @@ export default function StatusPage() {
         {statuses.map((_, i) => (
           <div key={i} style={{ flex: 1, height: 3, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 3, overflow: 'hidden' }}>
             <div style={{
-              height: '100%', backgroundColor: 'white', borderRadius: 3,
+              height: '100%', backgroundColor: 'var(--bg-secondary)', borderRadius: 3,
               width: i < currentIndex ? '100%' : i === currentIndex ? `${progress}%` : '0%',
               transition: i === currentIndex ? 'none' : undefined,
             }} />

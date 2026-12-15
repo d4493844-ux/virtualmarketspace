@@ -118,7 +118,7 @@ export default function SettingsPage() {
             {user?.is_verified && (
               <div
                 className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', boxShadow: '0 2px 8px rgba(59,130,246,0.4)' }}
+                style={{ background: 'linear-gradient(135deg, #f5a524, #d98a0b)', boxShadow: '0 2px 8px rgba(245,165,36,0.4)' }}
               >
                 <BadgeCheck className="w-3.5 h-3.5 text-white" />
               </div>
@@ -144,14 +144,14 @@ export default function SettingsPage() {
         <Section label="Account">
           <SettingsRow
             icon={<MapPin className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #f59e0b, #d97706)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Address Book"
             subtitle="Manage delivery addresses"
             onClick={() => navigate('/settings/address')}
           />
           <SettingsRow
             icon={<Phone className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #10b981, #059669)"
+            iconBg="linear-gradient(135deg, #2dd4bf, #14b8a6)"
             title="Contact Information"
             subtitle="Email and phone settings"
             onClick={() => navigate('/settings/contact')}
@@ -166,8 +166,8 @@ export default function SettingsPage() {
               className="p-4 m-3 rounded-2xl mb-1"
               style={{
                 background: user?.is_verified
-                  ? 'linear-gradient(135deg, #059669 0%, #065f46 100%)'
-                  : 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+                  ? 'linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%)'
+                  : 'linear-gradient(135deg, #f5a524 0%, #d98a0b 100%)',
               }}
             >
               <div className="flex items-center justify-between">
@@ -195,21 +195,21 @@ export default function SettingsPage() {
             </div>
             <SettingsRow
               icon={<TrendingUp className="w-5 h-5 text-white" />}
-              iconBg="linear-gradient(135deg, #f59e0b, #d97706)"
+              iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
               title="Ads Manager"
               subtitle="Promote your products"
               onClick={() => navigate('/ads/dashboard')}
             />
             <SettingsRow
               icon={<CreditCard className="w-5 h-5 text-white" />}
-              iconBg="linear-gradient(135deg, #8b5cf6, #6d28d9)"
+              iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
               title="Billing & Payments"
               subtitle="Payment methods and history"
               onClick={() => navigate('/settings/billing')}
             />
             <SettingsRow
               icon={<Wallet className="w-5 h-5 text-white" />}
-              iconBg="linear-gradient(135deg, #059669, #065f46)"
+              iconBg="linear-gradient(135deg, #14b8a6, #2dd4bf)"
               title="My Wallet"
               subtitle="Balance, transfers & withdrawals"
               onClick={() => navigate('/wallet')}
@@ -223,7 +223,7 @@ export default function SettingsPage() {
           <Section label="Wallet">
             <SettingsRow
               icon={<Wallet className="w-5 h-5 text-white" />}
-              iconBg="linear-gradient(135deg, #059669, #065f46)"
+              iconBg="linear-gradient(135deg, #14b8a6, #2dd4bf)"
               title="My Wallet"
               subtitle="Balance, top-up, send money & withdraw"
               onClick={() => navigate('/wallet')}
@@ -237,14 +237,14 @@ export default function SettingsPage() {
           <Section label="Rider">
             <SettingsRow
               icon={<Bike className="w-5 h-5 text-white" />}
-              iconBg="linear-gradient(135deg, #f59e0b, #b45309)"
+              iconBg="linear-gradient(135deg, #f5a524, #b45309)"
               title="Rider Dashboard"
               subtitle="View deliveries & update location"
               onClick={() => navigate('/rider')}
             />
             <SettingsRow
               icon={<Bike className="w-5 h-5 text-white" />}
-              iconBg="linear-gradient(135deg, #22c55e, #15803d)"
+              iconBg="linear-gradient(135deg, #2dd4bf, #15803d)"
               title="Available Deliveries"
               subtitle="Browse and accept open delivery orders"
               onClick={() => navigate('/rider/deliveries')}
@@ -255,7 +255,7 @@ export default function SettingsPage() {
           <Section label="Become a Rider">
             <SettingsRow
               icon={<Bike className="w-5 h-5 text-white" />}
-              iconBg="linear-gradient(135deg, #f59e0b, #b45309)"
+              iconBg="linear-gradient(135deg, #f5a524, #b45309)"
               title="Apply as a Rider"
               subtitle="Earn money delivering orders in your area"
               onClick={() => navigate('/rider/apply')}
@@ -268,7 +268,7 @@ export default function SettingsPage() {
         <Section label="Preferences">
           <SettingsRow
             icon={isDark ? <Moon className="w-5 h-5 text-white" /> : <Sun className="w-5 h-5 text-white" />}
-            iconBg={isDark ? 'linear-gradient(135deg, #1e293b, #0f172a)' : 'linear-gradient(135deg, #f59e0b, #d97706)'}
+            iconBg={isDark ? 'linear-gradient(135deg, #1e293b, #0f172a)' : 'linear-gradient(135deg, #f5a524, #d98a0b)'}
             title="Appearance"
             subtitle={isDark ? 'Dark mode' : 'Light mode'}
             onClick={toggleTheme}
@@ -305,14 +305,14 @@ export default function SettingsPage() {
         <Section label="Privacy & Security">
           <SettingsRow
             icon={<Lock className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #6366f1, #4f46e5)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Password & Security"
             subtitle="Change password, 2FA settings"
             onClick={() => navigate('/settings/password')}
           />
           <SettingsRow
             icon={<Shield className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #10b981, #059669)"
+            iconBg="linear-gradient(135deg, #2dd4bf, #14b8a6)"
             title="Privacy Settings"
             subtitle="Control who can see your content"
             onClick={() => navigate('/settings/privacy')}
@@ -324,14 +324,14 @@ export default function SettingsPage() {
         <Section label="Support & About">
           <SettingsRow
             icon={<Crown className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #f59e0b, #d97706)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Smart City Vision"
             subtitle="The future of VMS"
             onClick={() => navigate('/smart-city')}
           />
           <SettingsRow
             icon={<HelpCircle className="w-5 h-5 text-white" />}
-            iconBg="linear-gradient(135deg, #3b82f6, #1d4ed8)"
+            iconBg="linear-gradient(135deg, #f5a524, #d98a0b)"
             title="Help & Support"
             subtitle="FAQs and customer support"
             onClick={() => navigate('/settings/help')}
@@ -352,16 +352,16 @@ export default function SettingsPage() {
             <button
               onClick={() => navigate('/admin')}
               className="w-full card p-4 flex items-center gap-4 animate-slide-up"
-              style={{ border: '1.5px solid rgba(139, 92, 246, 0.35)' }}
+              style={{ border: '1.5px solid rgba(245,165,36, 0.35)' }}
             >
-              <div className="icon-container" style={{ background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)' }}>
+              <div className="icon-container" style={{ background: 'linear-gradient(135deg, #f5a524, #d98a0b)' }}>
                 <Shield className="w-5 h-5 text-white" />
               </div>
               <div className="flex-1 text-left">
-                <p className="font-bold text-[15px]" style={{ color: '#8b5cf6' }}>Admin Dashboard</p>
+                <p className="font-bold text-[15px]" style={{ color: '#f5a524' }}>Admin Dashboard</p>
                 <p className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>Manage verifications & ads</p>
               </div>
-              <ChevronRight className="w-4 h-4" style={{ color: '#8b5cf6' }} />
+              <ChevronRight className="w-4 h-4" style={{ color: '#f5a524' }} />
             </button>
           </div>
         )}

@@ -77,7 +77,7 @@ export default function CataloguePage() {
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>My Catalogue</h1>
         <button onClick={shareStore} className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--bg-secondary)' }}>
-          {copied ? <Check className="w-5 h-5 text-green-500" /> : <Share2 className="w-5 h-5" style={{ color: 'var(--text-primary)' }} />}
+          {copied ? <Check className="w-5 h-5 text-teal-500" /> : <Share2 className="w-5 h-5" style={{ color: 'var(--text-primary)' }} />}
         </button>
       </div>
 
@@ -93,7 +93,7 @@ export default function CataloguePage() {
           {user?.bio && (
             <p className="text-sm mb-4" style={{ color: 'var(--text-primary)' }}>{user.bio}</p>
           )}
-          <button onClick={shareStore} className="w-full py-3 rounded-full font-medium flex items-center justify-center gap-2" style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}>
+          <button onClick={shareStore} className="w-full py-3 rounded-full font-medium flex items-center justify-center gap-2" style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)' }}>
             <Copy className="w-4 h-4" />
             {copied ? 'Store Link Copied!' : 'Copy Store Link'}
           </button>
@@ -101,7 +101,7 @@ export default function CataloguePage() {
 
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>Products ({products.length})</h3>
-          <button onClick={() => navigate('/catalogue/add')} className="flex items-center gap-2 px-4 py-2 rounded-full font-medium" style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}>
+          <button onClick={() => navigate('/catalogue/add')} className="flex items-center gap-2 px-4 py-2 rounded-full font-medium" style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)' }}>
             <Plus className="w-4 h-4" />
             Add Product
           </button>
@@ -111,7 +111,7 @@ export default function CataloguePage() {
           <div className="text-center py-12">
             <p className="text-lg mb-2" style={{ color: 'var(--text-primary)' }}>No products yet</p>
             <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>Start building your catalogue</p>
-            <button onClick={() => navigate('/catalogue/add')} className="px-6 py-3 rounded-full font-medium" style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}>
+            <button onClick={() => navigate('/catalogue/add')} className="px-6 py-3 rounded-full font-medium" style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)' }}>
               Add Your First Product
             </button>
           </div>

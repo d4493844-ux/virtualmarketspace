@@ -155,7 +155,7 @@ export default function AddProductPage() {
 
         {/* Error banner */}
         {error && (
-          <div className="rounded-xl p-3 text-sm" style={{ backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca' }}>
+          <div className="rounded-xl p-3 text-sm" style={{ backgroundColor: '#fef2f2', color: '#f87171', border: '1px solid #fecaca' }}>
             {error}
           </div>
         )}
@@ -270,9 +270,9 @@ export default function AddProductPage() {
               <button key={w.value} type="button" onClick={() => setWeightClass(w.value)}
                 className="p-3 rounded-xl text-left transition-all"
                 style={{
-                  backgroundColor: weightClass === w.value ? '#3b82f6' : 'var(--bg-secondary)',
+                  backgroundColor: weightClass === w.value ? '#f5a524' : 'var(--bg-secondary)',
                   color: weightClass === w.value ? 'white' : 'var(--text-primary)',
-                  border: `1.5px solid ${weightClass === w.value ? '#3b82f6' : 'var(--border-color)'}`,
+                  border: `1.5px solid ${weightClass === w.value ? '#f5a524' : 'var(--border-color)'}`,
                 }}>
                 <p className="font-bold text-sm">{w.label}</p>
                 <p className="text-xs mt-0.5 opacity-75">{w.desc}</p>
@@ -295,14 +295,14 @@ export default function AddProductPage() {
         {/* Upload status */}
         {uploadingImages && (
           <div className="rounded-xl p-3 flex items-center gap-3" style={{ backgroundColor: 'var(--bg-secondary)' }}>
-            <Loader className="w-5 h-5 animate-spin" style={{ color: '#3b82f6' }} />
+            <Loader className="w-5 h-5 animate-spin" style={{ color: '#f5a524' }} />
             <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>Uploading images…</p>
           </div>
         )}
 
         <button type="submit" disabled={loading || uploadingImages}
           className="w-full py-4 rounded-full font-bold text-lg"
-          style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)', opacity: loading ? 0.6 : 1 }}>
+          style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)', opacity: loading ? 0.6 : 1 }}>
           {loading ? (uploadingImages ? 'Uploading Images…' : 'Saving Product…') : 'Add Product'}
         </button>
 

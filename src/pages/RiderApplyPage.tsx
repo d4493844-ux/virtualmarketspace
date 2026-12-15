@@ -123,7 +123,7 @@ export default function RiderApplyPage() {
         </p>
         <button onClick={() => navigate(-1)}
           className="w-full py-4 rounded-full font-bold"
-          style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}>
+          style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)' }}>
           Done
         </button>
       </div>
@@ -152,7 +152,7 @@ export default function RiderApplyPage() {
       <div className="flex gap-2 px-4 pt-4 pb-2">
         {['info', 'selfie', 'review'].map((s, i) => (
           <div key={s} className="flex-1 h-1.5 rounded-full"
-            style={{ backgroundColor: ['info','selfie','review'].indexOf(step) >= i ? '#3b82f6' : 'var(--border-color)' }} />
+            style={{ backgroundColor: ['info','selfie','review'].indexOf(step) >= i ? '#f5a524' : 'var(--border-color)' }} />
         ))}
       </div>
 
@@ -161,8 +161,8 @@ export default function RiderApplyPage() {
         {/* ── STEP 1: Personal Info + NIN ── */}
         {step === 'info' && (
           <>
-            <div className="rounded-2xl p-4 flex items-start gap-3" style={{ backgroundColor: 'rgba(59,130,246,0.06)', border: '1px solid rgba(59,130,246,0.15)' }}>
-              <Shield className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#3b82f6' }} />
+            <div className="rounded-2xl p-4 flex items-start gap-3" style={{ backgroundColor: 'rgba(245,165,36,0.06)', border: '1px solid rgba(245,165,36,0.15)' }}>
+              <Shield className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#f5a524' }} />
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                 Your NIN and personal details are encrypted and used only for identity verification. They are never shared with third parties.
               </p>
@@ -187,19 +187,19 @@ export default function RiderApplyPage() {
                   type="text" value={form.nin} maxLength={11}
                   onChange={e => { setForm({...form, nin: e.target.value.replace(/\D/g,'')}); setNinVerified(false); setNinError(''); }}
                   className="flex-1 px-4 py-3 rounded-xl font-mono text-lg tracking-widest"
-                  style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', border: `1px solid ${ninVerified ? '#22c55e' : ninError ? '#ef4444' : 'var(--border-color)'}` }}
+                  style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', border: `1px solid ${ninVerified ? '#2dd4bf' : ninError ? '#ef4444' : 'var(--border-color)'}` }}
                   placeholder="00000000000" />
                 <button type="button" onClick={verifyNIN} disabled={ninVerifying || ninVerified || form.nin.length !== 11}
                   className="px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-2"
                   style={{
-                    backgroundColor: ninVerified ? '#22c55e' : '#3b82f6', color: 'white',
+                    backgroundColor: ninVerified ? '#2dd4bf' : '#f5a524', color: '#1a1203',
                     opacity: (ninVerifying || form.nin.length !== 11) && !ninVerified ? 0.6 : 1,
                   }}>
                   {ninVerifying ? <Loader className="w-4 h-4 animate-spin" /> : ninVerified ? <BadgeCheck className="w-4 h-4" /> : 'Verify'}
                 </button>
               </div>
               {ninError && <p className="text-xs mt-1.5" style={{ color: '#ef4444' }}>{ninError}</p>}
-              {ninVerified && <p className="text-xs mt-1.5 font-semibold" style={{ color: '#22c55e' }}>✓ NIN verified successfully</p>}
+              {ninVerified && <p className="text-xs mt-1.5 font-semibold" style={{ color: '#2dd4bf' }}>✓ NIN verified successfully</p>}
               <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>Enter your 11-digit NIN then tap Verify</p>
             </div>
 
@@ -229,7 +229,7 @@ export default function RiderApplyPage() {
                 {[{v:'bike',l:'🛵 Bike'},{v:'car',l:'🚗 Car'},{v:'drone',l:'🚁 Drone'}].map(({v,l}) => (
                   <button key={v} type="button" onClick={() => setForm({...form, vehicle_type: v})}
                     className="py-3 rounded-xl font-semibold text-sm"
-                    style={{ backgroundColor: form.vehicle_type === v ? '#3b82f6' : 'var(--bg-secondary)', color: form.vehicle_type === v ? 'white' : 'var(--text-primary)', border: `1px solid ${form.vehicle_type === v ? '#3b82f6' : 'var(--border-color)'}` }}>
+                    style={{ backgroundColor: form.vehicle_type === v ? '#f5a524' : 'var(--bg-secondary)', color: form.vehicle_type === v ? 'white' : 'var(--text-primary)', border: `1px solid ${form.vehicle_type === v ? '#f5a524' : 'var(--border-color)'}` }}>
                     {l}
                   </button>
                 ))}
@@ -243,7 +243,7 @@ export default function RiderApplyPage() {
                 setStep('selfie');
               }}
               className="w-full py-4 rounded-full font-bold"
-              style={{ backgroundColor: '#3b82f6', color: 'white' }}>
+              style={{ backgroundColor: '#f5a524', color: '#1a1203' }}>
               Continue →
             </button>
           </>
@@ -253,8 +253,8 @@ export default function RiderApplyPage() {
         {step === 'selfie' && (
           <>
             <div className="text-center py-4">
-              <div className="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ backgroundColor: 'rgba(59,130,246,0.1)' }}>
-                <Camera className="w-8 h-8" style={{ color: '#3b82f6' }} />
+              <div className="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ backgroundColor: 'rgba(245,165,36,0.1)' }}>
+                <Camera className="w-8 h-8" style={{ color: '#f5a524' }} />
               </div>
               <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Take a Selfie</h3>
               <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -284,7 +284,7 @@ export default function RiderApplyPage() {
             <div className="rounded-xl p-3" style={{ backgroundColor: 'var(--bg-secondary)' }}>
               {['Face clearly visible and well-lit','No hats, glasses or face coverings','Plain background preferred','Match the face on your NIN document'].map(tip => (
                 <div key={tip} className="flex items-center gap-2 py-1">
-                  <BadgeCheck className="w-4 h-4 flex-shrink-0" style={{ color: '#22c55e' }} />
+                  <BadgeCheck className="w-4 h-4 flex-shrink-0" style={{ color: '#2dd4bf' }} />
                   <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{tip}</p>
                 </div>
               ))}
@@ -292,7 +292,7 @@ export default function RiderApplyPage() {
 
             <button onClick={() => { if (!selfieFile) { alert('Please take a selfie first'); return; } setStep('review'); }}
               className="w-full py-4 rounded-full font-bold"
-              style={{ backgroundColor: '#3b82f6', color: 'white' }}>
+              style={{ backgroundColor: '#f5a524', color: '#1a1203' }}>
               Continue →
             </button>
           </>
@@ -329,14 +329,14 @@ export default function RiderApplyPage() {
 
             <div className="rounded-xl p-3 flex items-start gap-2" style={{ backgroundColor: 'rgba(234,179,8,0.08)', border: '1px solid rgba(234,179,8,0.2)' }}>
               <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#ca8a04' }} />
-              <p className="text-xs" style={{ color: '#92400e' }}>
+              <p className="text-xs" style={{ color: '#f5a524' }}>
                 By submitting, you confirm all information is accurate and truthful. False information will result in permanent ban from the VMS rider programme.
               </p>
             </div>
 
             <button onClick={handleSubmit} disabled={loading}
               className="w-full py-4 rounded-full font-bold flex items-center justify-center gap-2"
-              style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)', opacity: loading ? 0.6 : 1 }}>
+              style={{ backgroundColor: '#f5a524', color: 'var(--bg-primary)', opacity: loading ? 0.6 : 1 }}>
               {loading ? <><Loader className="w-5 h-5 animate-spin" />Submitting…</> : 'Submit Application'}
             </button>
           </>
