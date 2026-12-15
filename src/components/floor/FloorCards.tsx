@@ -54,7 +54,9 @@ export function Hero({ posts, mobile, paused, onOpen }: { posts: FloorPost[]; mo
     return (withProduct.length >= 2 ? withProduct : posts).slice(0, 5);
   }, [posts]);
   const [i, setI] = useState(0);
+  const [ready, setReady] = useState(false);
   const DUR = 6000;
+  useEffect(() => { const t = setTimeout(() => setReady(true), 1200); return () => clearTimeout(t); }, []);
 
   useEffect(() => { setI(0); }, [list.length]);
   useEffect(() => {
@@ -70,10 +72,10 @@ export function Hero({ posts, mobile, paused, onOpen }: { posts: FloorPost[]; mo
 
   return (
     <div ref={heroRef} data-post-id={p.id} className={`mf-hero ${mobile ? 'mf-hero-m' : 'mf-hero-d'}`} style={{ display: 'flex', flexDirection: 'column' }}>
-      {p.videoUrl ? (
-        <video key={p.id} className="mf-hero-media" src={p.videoUrl} poster={p.cover || undefined} muted loop playsInline autoPlay />
+      {p.videoUrl && ready ? (
+        <video key={p.id} className="mf-hero-media" src={p.videoUrl} poster={p.cover || undefined} muted loop playsInline autoPlay preload="metadata" />
       ) : p.cover ? (
-        <img key={p.id} className="mf-hero-media" src={p.cover} alt="" />
+        <img key={p.id} className="mf-hero-media" src={p.cover} alt="" decoding="async" />
       ) : null}
       <div className="mf-hero-shade" />
       <div className="mf-watermark">{word}</div>
@@ -162,6 +164,17 @@ export function PlayingNext({ posts, horizontal, onPick }: { posts: FloorPost[];
   );
 }
 
+// At most 3 tile videos play at once, so the page never chokes on many decoders.
+const playing: Array<() => void> = [];
+function claimPlayback(pause: () => void) {
+  playing.push(pause);
+  while (playing.length > 3) { const old = playing.shift(); old && old(); }
+}
+function releasePlayback(pause: () => void) {
+  const i = playing.indexOf(pause);
+  if (i >= 0) playing.splice(i, 1);
+}
+
 const RATIOS = [1.32, 1.12, 1.45, 1.2, 1.38, 1.05];
 
 function Tile({ p, idx, paused, onOpen }: { p: FloorPost; idx: number; paused: boolean; onOpen: OpenFn }) {
@@ -184,14 +197,22 @@ function Tile({ p, idx, paused, onOpen }: { p: FloorPost; idx: number; paused: b
   useEffect(() => {
     const v = vref.current;
     if (!v) return;
-    if (visible && !paused) v.play().catch(() => {});
-    else v.pause();
+    const pause = () => v.pause();
+    if (visible && !paused) {
+      if (v.preload !== 'auto') v.preload = 'auto';
+      claimPlayback(pause);
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+      releasePlayback(pause);
+    }
+    return () => { releasePlayback(pause); };
   }, [visible, paused]);
 
   return (
     <div className="mf-tile">
       <div ref={boxRef} data-post-id={p.id} className="mf-tile-media" style={{ paddingBottom: `${RATIOS[idx % RATIOS.length] * 100}%` }} onClick={() => onOpen(p.id, boxRef.current?.getBoundingClientRect() || null)}>
-        {p.cover && <img src={p.cover} alt="" loading="lazy" />}
+        {p.cover && <img src={p.cover} alt="" loading="lazy" decoding="async" />}
         {p.videoUrl && <video ref={vref} src={p.videoUrl} poster={p.cover || undefined} muted loop playsInline preload="none" />}
         <span className="mf-tile-badge">
           {p.type === 'video' ? <><VideoIcon size={12} /> Video</> : <><Images size={12} /> Photos{p.photoCount > 1 ? ` ${p.photoCount}` : ''}</>}

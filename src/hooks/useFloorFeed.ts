@@ -17,7 +17,15 @@ export type FloorPost = {
   createdAt: string;
 };
 
-const PAGE = 40;
+const PAGE = 24;
+const CACHE_KEY = 'vms-floor-cache-v1';
+
+function readCache(): FloorPost[] {
+  try { const r = sessionStorage.getItem(CACHE_KEY); return r ? JSON.parse(r) : []; } catch { return []; }
+}
+function writeCache(list: FloorPost[]) {
+  try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(list.slice(0, 24))); } catch { /* ignore */ }
+}
 
 async function fetchPage(offset: number): Promise<{ posts: FloorPost[]; count: number }> {
   const { data: vids } = await supabase
@@ -57,8 +65,8 @@ async function fetchPage(offset: number): Promise<{ posts: FloorPost[]; count: n
 
 export function useFloorFeed() {
   const { coords, radius } = useLocationCtx();
-  const [raw, setRaw] = useState<FloorPost[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [raw, setRaw] = useState<FloorPost[]>(() => readCache());
+  const [loading, setLoading] = useState(() => readCache().length === 0);
   const [hasMore, setHasMore] = useState(true);
   const offset = useRef(0);
   const busy = useRef(false);
@@ -66,14 +74,16 @@ export function useFloorFeed() {
   const load = useCallback(async (reset: boolean) => {
     if (busy.current) return;
     busy.current = true;
-    if (reset) { offset.current = 0; setLoading(true); }
+    if (reset) { offset.current = 0; }
     const { posts, count } = await fetchPage(offset.current);
     offset.current += count;
     setHasMore(count === PAGE);
     setRaw((cur) => {
       const base = reset ? [] : cur;
       const seen = new Set(base.map((p) => p.id));
-      return [...base, ...posts.filter((p) => !seen.has(p.id))];
+      const next = [...base, ...posts.filter((p) => !seen.has(p.id))];
+      if (reset) writeCache(next);
+      return next;
     });
     setLoading(false);
     busy.current = false;

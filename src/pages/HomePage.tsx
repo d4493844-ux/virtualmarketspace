@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin, Pause, Play } from 'lucide-react';
 import FloorShell, { useIsDesktop } from '../components/floor/FloorShell';
@@ -16,8 +16,24 @@ export default function HomePage() {
   const openViewer = (id: string, rect: DOMRect | null) => setViewer({ id, rect });
   const { radius, setRadius, coords, status, request } = useLocationCtx();
   const [paused, setPaused] = useState(false);
+  const [shown, setShown] = useState(12);
+  const sentinel = useRef<HTMLDivElement | null>(null);
 
   const all = [...nearby, ...others];
+  const primary = nearby.length ? nearby : others;
+  const primaryShown = primary.slice(0, shown);
+  const othersShown = nearby.length ? others.slice(0, Math.max(0, shown - nearby.length)) : [];
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      setShown((n) => n + 12);
+      if (all.length - shown < 18) loadMore();
+    }, { rootMargin: '800px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [all.length, shown, loadMore]);
   const upNext = all.slice(1, 5);
   const heroPosts = nearby.length ? nearby : others;
   const columns = desktop ? (wide ? 3 : 2) : 2;
@@ -70,11 +86,11 @@ export default function HomePage() {
                 </div>
               </div>
               <Section title="Fresh on the floor" sub="Everything plays as you scroll, nearest first" />
-              <Masonry posts={nearby.length ? nearby : others} columns={columns} paused={paused} onOpen={openViewer} />
-              {nearby.length > 0 && others.length > 0 && (
+              <Masonry posts={primaryShown} columns={columns} paused={paused} onOpen={openViewer} />
+              {nearby.length > 0 && othersShown.length > 0 && (
                 <>
                   <Section title={`Beyond ${radius} km`} sub="More from across VMS" />
-                  <Masonry posts={others} columns={columns} paused={paused} onOpen={openViewer} />
+                  <Masonry posts={othersShown} columns={columns} paused={paused} onOpen={openViewer} />
                 </>
               )}
             </>
@@ -100,18 +116,19 @@ export default function HomePage() {
                 <div style={{ fontSize: 19, fontWeight: 700 }}>Fresh on the floor</div>
                 <div className="mf-muted" style={{ fontSize: 12.5 }}>{(nearby.length || all.length)} post{(nearby.length || all.length) === 1 ? '' : 's'} {nearby.length ? 'nearby' : 'on VMS'}</div>
               </div>
-              <Masonry posts={nearby.length ? nearby : others} columns={2} paused={paused} onOpen={openViewer} />
-              {nearby.length > 0 && others.length > 0 && (
+              <Masonry posts={primaryShown} columns={2} paused={paused} onOpen={openViewer} />
+              {nearby.length > 0 && othersShown.length > 0 && (
                 <>
                   <div style={{ fontSize: 16, fontWeight: 700, margin: '24px 2px 12px' }}>Beyond {radius} km</div>
-                  <Masonry posts={others} columns={2} paused={paused} onOpen={openViewer} />
+                  <Masonry posts={othersShown} columns={2} paused={paused} onOpen={openViewer} />
                 </>
               )}
             </>
           )}
         </>
       )}
-      {loading && <div className="mf-empty">Loading the floor...</div>}
+      <div ref={sentinel} style={{ height: 1 }} />
+      {loading && <FloorSkeleton />}
       {viewer && (
         <EndlessViewer
           posts={all}
@@ -143,6 +160,16 @@ function EmptyFloor() {
       <div style={{ fontSize: 18, fontWeight: 700, color: '#f5f5f4' }}>The floor is quiet</div>
       <div style={{ marginTop: 6, fontSize: 14 }}>No sellers have posted yet. Be the first to put a stall on the floor.</div>
       <button className="mf-btn amber" style={{ marginTop: 16 }} onClick={() => nav('/create')}>Post to the floor</button>
+    </div>
+  );
+}
+
+function FloorSkeleton() {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12, padding: '8px 0' }}>
+      {[0, 1, 2, 3].map((k) => (
+        <div key={k} className="mf-tile" style={{ height: 200 + (k % 2) * 40, opacity: 0.6, background: 'linear-gradient(110deg,#151515 30%,#1d1d1d 50%,#151515 70%)', backgroundSize: '200% 100%', animation: 'mfshimmer 1.2s linear infinite' }} />
+      ))}
     </div>
   );
 }
