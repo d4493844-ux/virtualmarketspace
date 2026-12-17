@@ -143,7 +143,7 @@ export default function AuthPage() {
         </div>
 
         <p style={{ textAlign: 'center', fontSize: 12, color: '#71717a', marginTop: 18 }}>
-          By continuing you agree to VMS <a href="/settings/legal" style={{ color: '#f5f5f4', fontWeight: 600 }}>Terms and Privacy</a>
+          By continuing you agree to the VMS <a href="/terms" style={{ color: '#f5f5f4', fontWeight: 600 }}>Terms of Service</a> and <a href="/privacy" style={{ color: '#f5f5f4', fontWeight: 600 }}>Privacy Policy</a>
         </p>
       </div>
     </div>

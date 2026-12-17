@@ -9,6 +9,7 @@ import PWAInstallBanner from './components/PWAInstallBanner';
 
 import AuthPage from './pages/AuthPage';
 import HomePage from './pages/HomePage';
+import LegalDocPage from './pages/LegalDocPage';
 import TagProductPage from './pages/TagProductPage';
 import AdminDeliveryZonesPage from './pages/AdminDeliveryZonesPage';
 import BasketPage from './pages/BasketPage';
@@ -136,6 +137,8 @@ function App() {
               <Route path="/basket" element={<PrivateRoute><BasketPage /></PrivateRoute>} />
               <Route path="/reels" element={<PrivateRoute><ReelsPage /></PrivateRoute>} />
               <Route path="/tag/:videoId" element={<PrivateRoute><TagProductPage /></PrivateRoute>} />
+              <Route path="/privacy" element={<LegalDocPage kind="privacy" />} />
+              <Route path="/terms" element={<LegalDocPage kind="terms" />} />
               
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
