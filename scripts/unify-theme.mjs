@@ -10,7 +10,7 @@ const INK = '#1a1203';
 // Files that already use the Market Floor design and must not be rewritten
 const SKIP = [
   'src/components/floor/', 'src/components/BottomNav.tsx', 'src/pages/HomePage.tsx', 'src/pages/NearbyPage.tsx',
-  'src/pages/BasketPage.tsx', 'src/pages/TagProductPage.tsx', 'src/pages/AdminDeliveryZonesPage.tsx', 'src/styles/floor.css',
+  'src/pages/BasketPage.tsx', 'src/pages/AuthPage.tsx', 'src/components/RoleChoice.tsx', 'src/pages/TagProductPage.tsx', 'src/pages/AdminDeliveryZonesPage.tsx', 'src/styles/floor.css',
 ];
 
 function walk(dir, out = []) {
