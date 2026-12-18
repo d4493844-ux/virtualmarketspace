@@ -9,6 +9,8 @@ import PWAInstallBanner from './components/PWAInstallBanner';
 
 import AuthPage from './pages/AuthPage';
 import HomePage from './pages/HomePage';
+import AdminSupportStaffPage from './pages/AdminSupportStaffPage';
+import SupportDeskPage from './pages/SupportDeskPage';
 import LegalDocPage from './pages/LegalDocPage';
 import TagProductPage from './pages/TagProductPage';
 import AdminDeliveryZonesPage from './pages/AdminDeliveryZonesPage';
@@ -52,7 +54,6 @@ import RiderDashboardPage from './pages/RiderDashboardPage';
 import DeliveryRequestPage from './pages/DeliveryRequestPage';
 import AvailableDeliveriesPage from './pages/AvailableDeliveriesPage';
 import RiderApplyPage from './pages/RiderApplyPage';
-import SupportAgentPage from './pages/SupportAgentPage';
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -130,8 +131,6 @@ function App() {
               <Route path="/rider/apply" element={<PrivateRoute><RiderApplyPage /></PrivateRoute>} />
               <Route path="/rider/deliveries" element={<PrivateRoute><AvailableDeliveriesPage /></PrivateRoute>} />
               <Route path="/delivery/request/:orderId" element={<PrivateRoute><DeliveryRequestPage /></PrivateRoute>} />
-              <Route path="/support-agent" element={<SupportAgentPage />} />
-              <Route path="/support-agent" element={<SupportAgentPage />} />
               <Route path="/admin/delivery-zones" element={<PrivateRoute><AdminDeliveryZonesPage /></PrivateRoute>} />
               <Route path="/nearby" element={<PrivateRoute><NearbyPage /></PrivateRoute>} />
               <Route path="/basket" element={<PrivateRoute><BasketPage /></PrivateRoute>} />
@@ -139,6 +138,9 @@ function App() {
               <Route path="/tag/:videoId" element={<PrivateRoute><TagProductPage /></PrivateRoute>} />
               <Route path="/privacy" element={<LegalDocPage kind="privacy" />} />
               <Route path="/terms" element={<LegalDocPage kind="terms" />} />
+              <Route path="/support-agent" element={<Navigate to="/support" replace />} />
+              <Route path="/support" element={<PrivateRoute><SupportDeskPage /></PrivateRoute>} />
+              <Route path="/admin/support-staff" element={<PrivateRoute><AdminSupportStaffPage /></PrivateRoute>} />
               
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>

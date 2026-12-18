@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Store, Users, ShoppingBasket, MapPin, MessageCircle, Film, Search, PlusSquare, Truck, Wallet, User as UserIcon } from 'lucide-react';
+import { Store, Users, ShoppingBasket, MapPin, MessageCircle, Film, Search, PlusSquare, Truck, Wallet, User as UserIcon, Headphones, UserCog } from 'lucide-react';
 import '../../styles/floor.css';
 import { useAuth } from '../../contexts/AuthContext';
 import { useBasket } from '../../contexts/BasketContext';
@@ -87,6 +87,8 @@ export default function FloorShell({ children }: { children: ReactNode }) {
               {item('/wallet', 'Wallet', Wallet)}
               {item('/profile', 'Me', UserIcon)}
               {user?.is_admin && item('/admin/delivery-zones', 'Delivery fees', Truck)}
+              {(user?.is_admin || (user as any)?.is_support) && item('/support', 'Support desk', Headphones)}
+              {user?.is_admin && item('/admin/support-staff', 'Support staff', UserCog)}
             </nav>
           </aside>
 
