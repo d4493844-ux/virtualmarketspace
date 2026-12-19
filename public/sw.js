@@ -1,7 +1,7 @@
-// VMS Service Worker v2
+// VMS Service Worker v3
 // Pages (HTML) always come from the network first, so a new release shows up immediately.
 // Built files in /assets/ have a hash in their name and never change, so they are cached for speed.
-const CACHE_NAME = 'vms-v2';
+const CACHE_NAME = 'vms-v3';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((c) => c.put(req, copy));
         }
         return res;
-      }))
+      })).catch(() => Response.error())
     );
     return;
   }
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
         caches.open(CACHE_NAME).then((c) => c.put(req, copy));
       }
       return res;
-    }).catch(() => caches.match(req).then((hit) => hit || caches.match('/index.html')))
+    }).catch(() => caches.match(req).then((hit) => hit || caches.match('/index.html')).then((hit) => hit || Response.error()))
   );
 });
 

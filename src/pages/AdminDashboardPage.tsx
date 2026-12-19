@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Users, TrendingUp, ShoppingBag, Video, DollarSign, Eye, Heart, MessageCircle, BadgeCheck, AlertCircle, Activity, Calendar, Download, Search, Ban, X, RefreshCw } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -220,7 +220,6 @@ export default function AdminDashboardPage() {
             { id: 'users', label: 'Users', icon: Users, badge: 0 },
             { id: 'riders', label: 'Riders', icon: ShoppingBag, badge: 0 },
             { id: 'content', label: 'Content', icon: Video, badge: 0 },
-            { id: 'support', label: 'Support', icon: MessageCircle, badge: 0 },
             { id: 'support', label: 'Support', icon: MessageCircle, badge: 0 },
           ] as const).map(tab => (
             <button key={tab.id} onClick={() => setActiveSection(tab.id)}
@@ -490,8 +489,6 @@ export default function AdminDashboardPage() {
 
         {activeSection === 'support' && <SupportSection />}
 
-        {activeSection === 'support' && <SupportSection />}
-
         {activeSection === 'content' && (
           <div>
             <h2 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 24 }}>Content Overview</h2>
@@ -606,6 +603,49 @@ function RidersSection() {
                   <p style={{ fontSize: 12, color: '#94a3b8' }}>No available riders right now</p>
                 )}
               </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+function SupportSection() {
+  const navigate = useNavigate();
+  const [staff, setStaff] = useState<{ id: string; display_name: string; email: string }[]>([]);
+  const [waiting, setWaiting] = useState<number | null>(null);
+  useEffect(() => {
+    (async () => {
+      const s = await supabase.from('users').select('id,display_name,email').eq('is_support', true).order('display_name');
+      if (!s.error) setStaff((s.data || []) as any);
+      const w = await supabase.from('support_sessions').select('id', { count: 'exact', head: true }).eq('status', 'waiting');
+      if (!w.error) setWaiting(w.count ?? 0);
+    })();
+  }, []);
+  const card: React.CSSProperties = { background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, padding: 20 };
+  const btn: React.CSSProperties = { padding: '10px 16px', borderRadius: 10, border: 'none', background: '#3b82f6', color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer' };
+  return (
+    <div>
+      <h2 style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginBottom: 24 }}>Customer Support</h2>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
+        <div style={card}>
+          <div style={{ fontSize: 13, color: '#64748b', fontWeight: 600 }}>Chats waiting for a person</div>
+          <div style={{ fontSize: 32, fontWeight: 800, color: '#0f172a', margin: '6px 0 14px' }}>{waiting === null ? '...' : waiting}</div>
+          <button style={btn} onClick={() => navigate('/support')}>Open support desk</button>
+        </div>
+        <div style={card}>
+          <div style={{ fontSize: 13, color: '#64748b', fontWeight: 600 }}>Support staff</div>
+          <div style={{ fontSize: 32, fontWeight: 800, color: '#0f172a', margin: '6px 0 14px' }}>{staff.length}</div>
+          <button style={btn} onClick={() => navigate('/admin/support-staff')}>Manage staff</button>
+        </div>
+      </div>
+      {staff.length > 0 && (
+        <div style={{ ...card, marginTop: 16 }}>
+          {staff.map((p) => (
+            <div key={p.id} style={{ padding: '8px 0', borderBottom: '1px solid #f1f5f9', fontSize: 14 }}>
+              <strong>{p.display_name}</strong> <span style={{ color: '#64748b' }}>{p.email}</span>
             </div>
           ))}
         </div>
