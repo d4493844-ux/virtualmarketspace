@@ -101,14 +101,14 @@ export default function BasketPage() {
           <button className="mf-btn amber" style={{ marginTop: 16 }} onClick={() => nav('/')}>Go to the floor</button>
         </div>
       ) : (
-        <div style={{ display: 'grid', gap: 14, maxWidth: 640 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14, maxWidth: 640, width: '100%' }}>
           <div className="mf-card" style={{ paddingTop: 4, paddingBottom: 4 }}>
             {items.map((i) => (
               <div className="mf-row" key={i.productId}>
                 <div className="mf-thumb" style={{ backgroundImage: i.image ? `url(${i.image})` : undefined }} />
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <div style={{ fontWeight: 600, fontSize: 14, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{i.title}</div>
-                  <div className="mf-muted" style={{ fontSize: 12 }}>{i.sellerName}</div>
+                  <div className="mf-muted" style={{ fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{i.sellerName}</div>
                   <div className="mf-amber" style={{ fontWeight: 700, fontSize: 13.5 }}>{naira(i.price * i.qty)}</div>
                 </div>
                 <div className="mf-step">
