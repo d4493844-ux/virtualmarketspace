@@ -23,7 +23,7 @@ interface AdCampaign {
 
 interface UserRecord {
   id: string; display_name: string; email: string; avatar_url: string; is_seller: boolean;
-  is_verified: boolean; is_admin: boolean; is_banned?: boolean; is_rider?: boolean; created_at: string;
+  is_verified: boolean; is_admin: boolean; is_banned?: boolean; is_rider?: boolean; is_support?: boolean; created_at: string;
   location: string; follower_count: number;
 }
 
@@ -135,6 +135,14 @@ export default function AdminDashboardPage() {
     if (action === 'remove_rider') {
       updates.is_rider = false;
       await supabase.from('riders').update({ is_active: false }).eq('user_id', userId);
+    }
+    if (action === 'make_support' || action === 'remove_support') {
+      const { error } = await supabase.rpc('admin_set_support_staff', { p_user: userId, p_on: action === 'make_support' });
+      if (error) { showToast(/function/i.test(error.message) ? 'Run the support staff SQL in Supabase first' : error.message); setActionLoading(null); return; }
+      showToast(action === 'make_support' ? 'User is now support staff' : 'Support access removed');
+      setActionLoading(null);
+      loadAllData();
+      return;
     }
     await supabase.from('users').update(updates).eq('id', userId);
     showToast('User updated successfully');
@@ -457,6 +465,7 @@ export default function AdminDashboardPage() {
                       {u.is_admin && <span style={{ background: 'rgba(245,165,36,0.14)', color: '#f5a524', fontSize: 10, fontWeight: 700, padding: '2px 6px', borderRadius: 6 }}>ADMIN</span>}
                       {u.is_seller && <span style={{ background: 'rgba(245,165,36,0.14)', color: '#d98a0b', fontSize: 10, fontWeight: 700, padding: '2px 6px', borderRadius: 6 }}>SELLER</span>}
                       {u.is_rider && <span style={{ background: '#fef9c3', color: '#854d0e', fontSize: 10, fontWeight: 700, padding: '2px 6px', borderRadius: 6 }}>RIDER</span>}
+                      {u.is_support && <span style={{ background: '#ccfbf1', color: '#0f766e', fontSize: 10, fontWeight: 700, padding: '2px 6px', borderRadius: 6 }}>SUPPORT</span>}
                       {u.is_banned && <span style={{ background: 'rgba(239,68,68,0.14)', color: '#f87171', fontSize: 10, fontWeight: 700, padding: '2px 6px', borderRadius: 6 }}>BANNED</span>}
                     </div>
                     <p style={{ fontSize: 12, color: '#94a3b8', margin: '2px 0 0' }}>{u.email}</p>
@@ -473,6 +482,10 @@ export default function AdminDashboardPage() {
                     <button onClick={() => handleUserAction(u.id, u.is_banned ? 'unban' : 'ban')} disabled={actionLoading === u.id || u.id === user?.id} title={u.is_banned ? 'Unban user' : 'Ban user'}
                       style={{ width: 32, height: 32, borderRadius: 8, border: '1px solid rgba(255,255,255,0.10)', background: u.is_banned ? 'rgba(239,68,68,0.14)' : '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', opacity: actionLoading === u.id || u.id === user?.id ? 0.5 : 1 }}>
                       <Ban size={14} color={u.is_banned ? '#ef4444' : '#94a3b8'} />
+                    </button>
+                    <button onClick={() => handleUserAction(u.id, u.is_support ? 'remove_support' : 'make_support')} disabled={actionLoading === u.id} title={u.is_support ? 'Remove support staff access' : 'Make support staff'}
+                      style={{ height: 32, padding: '0 10px', borderRadius: 8, border: '1px solid #e2e8f0', background: u.is_support ? '#ccfbf1' : '#f1f5f9', color: u.is_support ? '#0f766e' : '#475569', fontSize: 12, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap', opacity: actionLoading === u.id ? 0.5 : 1 }}>
+                      {u.is_support ? 'Remove support' : 'Make support'}
                     </button>
                     <button onClick={() => handleUserAction(u.id, u.is_rider ? 'remove_rider' : 'make_rider')} disabled={actionLoading === u.id} title={u.is_rider ? 'Remove rider role' : 'Make rider'}
                       style={{ width: 32, height: 32, borderRadius: 8, border: '1px solid rgba(255,255,255,0.10)', background: u.is_rider ? '#fef9c3' : '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', opacity: actionLoading === u.id ? 0.5 : 1, fontSize: 14 }}>
@@ -613,23 +626,62 @@ function RidersSection() {
 
 
 function SupportSection() {
+  // vms-support-manager
   const navigate = useNavigate();
-  const [staff, setStaff] = useState<{ id: string; display_name: string; email: string }[]>([]);
+  type P = { id: string; display_name: string; email: string; is_support?: boolean; is_admin?: boolean };
+  const [staff, setStaff] = useState<P[]>([]);
+  const [results, setResults] = useState<P[]>([]);
+  const [q, setQ] = useState('');
   const [waiting, setWaiting] = useState<number | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [msg, setMsg] = useState('');
+
+  const loadStaff = async () => {
+    const s = await supabase.from('users').select('id,display_name,email,is_support,is_admin').eq('is_support', true).order('display_name');
+    if (s.error) { setMsg(/is_support/.test(s.error.message) ? 'Run the support staff SQL in Supabase first.' : s.error.message); return; }
+    setStaff((s.data || []) as P[]);
+    const w = await supabase.from('support_sessions').select('id', { count: 'exact', head: true }).eq('status', 'waiting');
+    if (!w.error) setWaiting(w.count ?? 0);
+  };
+  useEffect(() => { loadStaff(); }, []);
   useEffect(() => {
-    (async () => {
-      const s = await supabase.from('users').select('id,display_name,email').eq('is_support', true).order('display_name');
-      if (!s.error) setStaff((s.data || []) as any);
-      const w = await supabase.from('support_sessions').select('id', { count: 'exact', head: true }).eq('status', 'waiting');
-      if (!w.error) setWaiting(w.count ?? 0);
-    })();
-  }, []);
+    const t = q.trim().replace(/[%,()]/g, ' ');
+    if (t.length < 2) { setResults([]); return; }
+    const h = setTimeout(async () => {
+      const r = await supabase.from('users').select('id,display_name,email,is_support,is_admin').or('display_name.ilike.%' + t + '%,email.ilike.%' + t + '%').limit(15);
+      setResults((r.data || []) as P[]);
+    }, 300);
+    return () => clearTimeout(h);
+  }, [q]);
+
+  const setRole = async (p: P, on: boolean) => {
+    setBusy(p.id); setMsg('');
+    const { error } = await supabase.rpc('admin_set_support_staff', { p_user: p.id, p_on: on });
+    if (error) setMsg(/function/i.test(error.message) ? 'Run the support staff SQL in Supabase first.' : error.message);
+    else { setResults((r) => r.map((x) => (x.id === p.id ? { ...x, is_support: on } : x))); await loadStaff(); }
+    setBusy(null);
+  };
+
   const card: React.CSSProperties = { background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, padding: 20 };
   const btn: React.CSSProperties = { padding: '10px 16px', borderRadius: 10, border: 'none', background: '#3b82f6', color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer' };
+  const row = (p: P) => (
+    <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderBottom: '1px solid #f1f5f9' }}>
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <div style={{ fontWeight: 700, fontSize: 14, color: '#0f172a' }}>{p.display_name} {p.is_support && <span style={{ background: '#ccfbf1', color: '#0f766e', fontSize: 10, fontWeight: 700, padding: '2px 6px', borderRadius: 6 }}>SUPPORT</span>}</div>
+        <div style={{ fontSize: 12, color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.email}</div>
+      </div>
+      <button disabled={busy === p.id} onClick={() => setRole(p, !p.is_support)}
+        style={{ ...btn, background: p.is_support ? '#fee2e2' : '#3b82f6', color: p.is_support ? '#b91c1c' : '#fff', opacity: busy === p.id ? 0.5 : 1 }}>
+        {p.is_support ? 'Remove' : 'Make support staff'}
+      </button>
+    </div>
+  );
+
   return (
     <div>
       <h2 style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginBottom: 24 }}>Customer Support</h2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
+      {msg && <div style={{ padding: '10px 12px', borderRadius: 10, background: '#fee2e2', color: '#b91c1c', fontSize: 13, marginBottom: 16 }}>{msg}</div>}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16, marginBottom: 16 }}>
         <div style={card}>
           <div style={{ fontSize: 13, color: '#64748b', fontWeight: 600 }}>Chats waiting for a person</div>
           <div style={{ fontSize: 32, fontWeight: 800, color: '#0f172a', margin: '6px 0 14px' }}>{waiting === null ? '...' : waiting}</div>
@@ -638,18 +690,21 @@ function SupportSection() {
         <div style={card}>
           <div style={{ fontSize: 13, color: '#64748b', fontWeight: 600 }}>Support staff</div>
           <div style={{ fontSize: 32, fontWeight: 800, color: '#0f172a', margin: '6px 0 14px' }}>{staff.length}</div>
-          <button style={btn} onClick={() => navigate('/admin/support-staff')}>Manage staff</button>
+          <div style={{ fontSize: 12, color: '#64748b' }}>Staff open the desk at /support</div>
         </div>
       </div>
-      {staff.length > 0 && (
-        <div style={{ ...card, marginTop: 16 }}>
-          {staff.map((p) => (
-            <div key={p.id} style={{ padding: '8px 0', borderBottom: '1px solid #f1f5f9', fontSize: 14 }}>
-              <strong>{p.display_name}</strong> <span style={{ color: '#64748b' }}>{p.email}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      <div style={{ ...card, marginBottom: 16 }}>
+        <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a', marginBottom: 10 }}>Add support staff</div>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a user by name or email"
+          style={{ width: '100%', boxSizing: 'border-box', padding: '11px 14px', borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 14, outline: 'none' }} />
+        {q.trim().length >= 2 && (results.length === 0
+          ? <div style={{ padding: '12px 0', color: '#94a3b8', fontSize: 13 }}>No users found. The person must already have a VMS account.</div>
+          : <div style={{ marginTop: 6 }}>{results.map(row)}</div>)}
+      </div>
+      <div style={card}>
+        <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a', marginBottom: 4 }}>Current support staff</div>
+        {staff.length === 0 ? <div style={{ padding: '12px 0', color: '#94a3b8', fontSize: 13 }}>No support staff yet. Search above and tap Make support staff.</div> : staff.map(row)}
+      </div>
     </div>
   );
 }
