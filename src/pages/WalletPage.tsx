@@ -210,8 +210,7 @@ export default function WalletPage() {
     if (m.includes('SELF_TRANSFER')) return 'You cannot transfer to yourself.';
     if (m.includes('MIN_AMOUNT')) return 'Minimum transfer is NGN 10.';
     if (m.includes('USER_NOT_FOUND')) return 'That user was not found.';
-    if (/function/i.test(m)) return 'Transfers are not set up yet. Run the wallet SQL in Supabase.';
-    return 'Transfer failed. Nothing was sent.';
+    return 'Transfer failed, nothing was sent: ' + m;
   };
 
   const handleTransfer = async () => {
@@ -241,7 +240,7 @@ export default function WalletPage() {
     const { data, error } = await supabase.rpc('wallet_withdraw', { p_amount: amt, p_bank: bankName, p_account: accountNumber, p_name: accountName });
     setWithdrawLoading(false);
     if (error) {
-      setNotice({ kind: 'err', text: error.message.includes('INSUFFICIENT_FUNDS') ? 'Insufficient balance for this withdrawal and its charge.' : /function/i.test(error.message) ? 'Withdrawals are not set up yet. Run the wallet SQL in Supabase.' : 'Withdrawal failed. Nothing was deducted.' });
+      setNotice({ kind: 'err', text: error.message.includes('INSUFFICIENT_FUNDS') ? 'Insufficient balance for this withdrawal and its charge.' : error.message.includes('BANK_DETAILS') ? 'Fill in all the bank details.' : 'Withdrawal failed, nothing was deducted: ' + error.message });
       return;
     }
     setBalance(Number((data as any).balance));
