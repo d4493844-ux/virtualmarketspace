@@ -73,16 +73,26 @@ export default function WalletPage() {
   const loadWallet = async () => {
     if (!user) return;
     setLoading(true);
-    const { data, error } = await supabase.rpc('wallet_get');
-    if (error || !data) {
-      setNotice({ kind: 'err', text: /function/i.test(error?.message || '') ? 'Wallet is not set up yet. Run the wallet SQL in Supabase.' : 'Could not load your wallet. Pull to refresh or try again.' });
+    let wallet: { id: string; balance: number } | null = null;
+    let why = '';
+    const rpc = await supabase.rpc('wallet_get');
+    if (!rpc.error && rpc.data) {
+      wallet = { id: (rpc.data as any).id, balance: Number((rpc.data as any).balance) };
     } else {
-      setBalance(Number((data as any).balance));
-      setWalletId((data as any).id);
-      loadTransactions((data as any).id);
-      checkPendingDeposit();
+      why = rpc.error?.message || 'no data';
+      // fall back to reading the wallet row directly
+      const { data } = await supabase.from('wallets').select('id,balance').eq('user_id', user.id).maybeSingle();
+      if (data) wallet = { id: data.id as string, balance: Number(data.balance) };
+    }
+    if (wallet) {
+      setBalance(wallet.balance);
+      setWalletId(wallet.id);
+      loadTransactions(wallet.id);
+    } else {
+      setNotice({ kind: 'err', text: 'Could not load your wallet: ' + why });
     }
     setLoading(false);
+    checkPendingDeposit();
   };
 
   const loadTransactions = async (wId: string) => {
