@@ -3,6 +3,8 @@ import { ArrowLeft, Users, TrendingUp, ShoppingBag, Video, DollarSign, Eye, Hear
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
+import WithdrawalsSection from '../components/admin/WithdrawalsSection';
+import MoneyPanel from '../components/admin/MoneyPanel';
 
 interface PlatformStats {
   totalUsers: number; totalSellers: number; totalProducts: number; totalVideos: number;
@@ -30,7 +32,7 @@ interface UserRecord {
 export default function AdminDashboardPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [activeSection, setActiveSection] = useState<'overview' | 'verifications' | 'ads' | 'users' | 'riders' | 'content' | 'support'>('overview');
+  const [activeSection, setActiveSection] = useState<'overview' | 'verifications' | 'ads' | 'users' | 'riders' | 'content' | 'support' | 'withdrawals'>('overview');
   const [verifications, setVerifications] = useState<VerificationRequest[]>([]);
   const [ads, setAds] = useState<AdCampaign[]>([]);
   const [users, setUsers] = useState<UserRecord[]>([]);
@@ -229,6 +231,7 @@ export default function AdminDashboardPage() {
             { id: 'riders', label: 'Riders', icon: ShoppingBag, badge: 0 },
             { id: 'content', label: 'Content', icon: Video, badge: 0 },
             { id: 'support', label: 'Support', icon: MessageCircle, badge: 0 },
+            { id: 'withdrawals', label: 'Withdrawals', icon: DollarSign, badge: 0 },
           ] as const).map(tab => (
             <button key={tab.id} onClick={() => setActiveSection(tab.id)}
               style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '14px 16px', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', color: activeSection === tab.id ? '#f5a524' : '#64748b', background: 'none', border: 'none', borderBottom: `2px solid ${activeSection === tab.id ? '#f5a524' : 'transparent'}` }}>
@@ -244,11 +247,12 @@ export default function AdminDashboardPage() {
 
         {activeSection === 'overview' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+            <MoneyPanel />
             <div style={{ background: 'linear-gradient(135deg, #d98a0b 0%, #f5a524 100%)', borderRadius: 20, padding: 28, color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
               <div>
                 <p style={{ fontSize: 13, opacity: 0.75, marginBottom: 6 }}>Total Platform Revenue</p>
                 <p style={{ fontSize: 40, fontWeight: 900, margin: 0 }}>N{platformStats.totalRevenue.toLocaleString()}</p>
-                <p style={{ fontSize: 13, opacity: 0.75, marginTop: 4 }}>+{platformStats.revenueGrowth}% growth</p>
+                <p style={{ fontSize: 13, opacity: 0.75, marginTop: 4 }}>Verification fees and ads. Full money picture is below.</p>
               </div>
               <DollarSign size={64} style={{ opacity: 0.2 }} />
             </div>
@@ -501,6 +505,8 @@ export default function AdminDashboardPage() {
         {activeSection === 'riders' && <RidersSection />}
 
         {activeSection === 'support' && <SupportSection />}
+
+        {activeSection === 'withdrawals' && <WithdrawalsSection />}
 
         {activeSection === 'content' && (
           <div>

@@ -66,9 +66,34 @@ export default function WalletPage() {
   const [bankName, setBankName] = useState('');
   const [accountNumber, setAccountNumber] = useState('');
   const [accountName, setAccountName] = useState('');
+  const [bankCode, setBankCode] = useState('');
+  const [banks, setBanks] = useState<{ name: string; code: string }[]>([]);
+  const [resolving, setResolving] = useState(false);
+  const [resolveErr, setResolveErr] = useState('');
   const [withdrawLoading, setWithdrawLoading] = useState(false);
 
   useEffect(() => { if (user) loadWallet(); }, [user?.id]);
+
+  useEffect(() => {
+    if (modal !== 'withdraw' || banks.length) return;
+    supabase.functions.invoke('paystack-bank', { body: { action: 'banks' } }).then(({ data }) => {
+      if ((data as any)?.ok) setBanks((data as any).banks);
+    });
+  }, [modal]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    setAccountName(''); setResolveErr('');
+    if (!bankCode || !/^[0-9]{10}$/.test(accountNumber)) return;
+    let cancelled = false;
+    setResolving(true);
+    supabase.functions.invoke('paystack-bank', { body: { action: 'resolve', account_number: accountNumber, bank_code: bankCode } }).then(({ data }) => {
+      if (cancelled) return;
+      setResolving(false);
+      if ((data as any)?.ok) setAccountName((data as any).account_name);
+      else setResolveErr((data as any)?.error || 'Could not verify this account');
+    });
+    return () => { cancelled = true; };
+  }, [bankCode, accountNumber]);
 
   const loadWallet = async () => {
     if (!user) return;
@@ -235,17 +260,29 @@ export default function WalletPage() {
     if (!amt || amt < 500) { setNotice({ kind: 'err', text: 'Minimum withdrawal is NGN 500.' }); return; }
     const charge = getWithdrawalCharge(amt);
     if (amt + charge > balance) { setNotice({ kind: 'err', text: `Insufficient balance. You need NGN ${(amt + charge).toLocaleString()} (NGN ${amt.toLocaleString()} + NGN ${charge.toLocaleString()} charge).` }); return; }
-    if (!bankName || !accountNumber || !accountName) { setNotice({ kind: 'err', text: 'Fill all bank details.' }); return; }
+    if (!bankCode || !/^[0-9]{10}$/.test(accountNumber) || !accountName) { setNotice({ kind: 'err', text: 'Choose your bank and enter a valid 10 digit account number.' }); return; }
     setWithdrawLoading(true);
-    const { data, error } = await supabase.rpc('wallet_withdraw', { p_amount: amt, p_bank: bankName, p_account: accountNumber, p_name: accountName });
+    const bankLabel = banks.find((b) => b.code === bankCode)?.name || bankName;
+    const { data, error } = await supabase.rpc('wallet_withdraw_v2', { p_amount: amt, p_bank: bankLabel, p_bank_code: bankCode, p_account: accountNumber, p_name: accountName });
     setWithdrawLoading(false);
     if (error) {
       setNotice({ kind: 'err', text: error.message.includes('INSUFFICIENT_FUNDS') ? 'Insufficient balance for this withdrawal and its charge.' : error.message.includes('BANK_DETAILS') ? 'Fill in all the bank details.' : 'Withdrawal failed, nothing was deducted: ' + error.message });
       return;
     }
     setBalance(Number((data as any).balance));
-    setNotice({ kind: 'ok', text: `Withdrawal of NGN ${amt.toLocaleString()} submitted. Processing fee NGN ${Number((data as any).fee).toLocaleString()}. You will receive it within 24 hours.` });
-    setWithdrawAmount(''); setBankName(''); setAccountNumber(''); setAccountName('');
+    const wid = (data as any).id;
+    const fee = Number((data as any).fee).toLocaleString();
+    setNotice({ kind: 'wait', text: 'Sending NGN ' + amt.toLocaleString() + ' to your bank...' });
+    supabase.functions.invoke('withdraw-payout', { body: { id: wid } }).then(({ data: p }) => {
+      const st = (p as any)?.status;
+      setNotice({ kind: 'ok', text: st === 'completed'
+        ? 'NGN ' + amt.toLocaleString() + ' has been sent to your bank. Processing fee NGN ' + fee + '.'
+        : st === 'processing'
+          ? 'Your withdrawal of NGN ' + amt.toLocaleString() + ' is on its way to your bank. Fee NGN ' + fee + '.'
+          : 'Withdrawal of NGN ' + amt.toLocaleString() + ' received. It will be paid to your bank within 24 hours. Fee NGN ' + fee + '.' });
+      if (walletId) loadTransactions(walletId);
+    });
+    setWithdrawAmount(''); setBankName(''); setBankCode(''); setAccountNumber(''); setAccountName('');
     setModal(null);
     if (walletId) loadTransactions(walletId);
   };
@@ -468,19 +505,22 @@ export default function WalletPage() {
               </div>
             )}
 
-            <input type="text" placeholder="Bank name (e.g. GTBank, Opay)" value={bankName} onChange={e => setBankName(e.target.value)}
+            <select value={bankCode} onChange={e => { setBankCode(e.target.value); setBankName(banks.find(b => b.code === e.target.value)?.name || ''); }}
+              className="w-full px-4 py-3 rounded-2xl outline-none"
+              style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)' }}>
+              <option value="">{banks.length ? 'Choose your bank' : 'Loading banks...'}</option>
+              {banks.map(b => <option key={b.code + b.name} value={b.code}>{b.name}</option>)}
+            </select>
+            <input type="text" inputMode="numeric" maxLength={10} placeholder="Account number (10 digits)" value={accountNumber} onChange={e => setAccountNumber(e.target.value.replace(/\D/g, ''))}
               className="w-full px-4 py-3 rounded-2xl outline-none"
               style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)' }} />
-            <input type="text" placeholder="Account number (10 digits)" value={accountNumber} onChange={e => setAccountNumber(e.target.value)}
-              className="w-full px-4 py-3 rounded-2xl outline-none"
-              style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)' }} />
-            <input type="text" placeholder="Account name" value={accountName} onChange={e => setAccountName(e.target.value)}
-              className="w-full px-4 py-3 rounded-2xl outline-none"
-              style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)' }} />
+            <div className="w-full px-4 py-3 rounded-2xl text-sm" style={{ backgroundColor: 'var(--bg-secondary)', color: accountName ? '#22c55e' : resolveErr ? '#ef4444' : 'var(--text-secondary)', fontWeight: accountName ? 700 : 400 }}>
+              {resolving ? 'Checking account...' : accountName || resolveErr || 'Account name appears here'}
+            </div>
 
-            <button onClick={handleWithdraw} disabled={withdrawLoading || !withdrawAmount || !bankName || !accountNumber || !accountName}
+            <button onClick={handleWithdraw} disabled={withdrawLoading || !withdrawAmount || !bankCode || !accountNumber || !accountName}
               className="w-full py-4 rounded-2xl font-bold text-white flex items-center justify-center gap-2"
-              style={{ backgroundColor: '#f59e0b', opacity: (withdrawLoading || !withdrawAmount || !bankName || !accountNumber || !accountName) ? 0.6 : 1 }}>
+              style={{ backgroundColor: '#f59e0b', opacity: (withdrawLoading || !withdrawAmount || !bankCode || !accountNumber || !accountName) ? 0.6 : 1 }}>
               {withdrawLoading ? <><Loader className="w-5 h-5 animate-spin" /> Submitting…</> : <><Building2 className="w-5 h-5" /> Request Withdrawal</>}
             </button>
           </div>
