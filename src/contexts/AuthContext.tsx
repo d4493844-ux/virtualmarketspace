@@ -107,8 +107,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         if (sessionUser) await loadProfile(sessionUser);
         else {
-          const saved = localStorage.getItem(STORE);
-          if (saved) setUser(JSON.parse(saved)); // legacy demo login
+          // no real session: never restore a saved login, the person must sign in again
+          try { localStorage.removeItem(STORE); } catch { /* ignore */ }
         }
       } catch (e) {
         if (alive) reportProfileError(e);

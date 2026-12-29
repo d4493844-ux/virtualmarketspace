@@ -108,6 +108,11 @@ export default function FloorShell({ children }: { children: ReactNode }) {
         <button className="mf-iconbtn" style={{ marginLeft: 'auto' }} onClick={() => nav('/reels')} aria-label="Reels">
           <Film size={18} />
         </button>
+        {(user?.is_admin || (user as any)?.is_support) && (
+          <button className="mf-iconbtn" onClick={() => nav('/support')} aria-label="Support desk">
+            <Headphones size={18} />
+          </button>
+        )}
         <button className="mf-iconbtn" onClick={() => nav('/messages')} aria-label="Messages">
           <MessageCircle size={18} />
         </button>

@@ -11,7 +11,7 @@ export default function MoneyPanel() {
   const [at, setAt] = useState<Date | null>(null);
   const load = useCallback(async () => {
     const { data, error } = await supabase.rpc('admin_platform_stats');
-    if (error) { setErr(/function/i.test(error.message) ? 'Run the payout SQL in Supabase to show real money numbers.' : error.message); return; }
+    if (error) { setErr(/permission denied|JWT|not.?signed|not.?admin|401/i.test(error.message) ? 'You are not signed in properly. Sign out, sign in again with your email or Google, then reload this page.' : 'Money numbers could not load: ' + error.message); return; }
     setErr(''); setS(data as S); setAt(new Date());
   }, []);
   useEffect(() => { load(); const t = setInterval(load, 30000); return () => clearInterval(t); }, [load]);
