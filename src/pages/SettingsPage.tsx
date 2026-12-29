@@ -346,6 +346,26 @@ export default function SettingsPage() {
           />
         </Section>
 
+        {/* Support staff */}
+        {(user?.is_admin || (user as any)?.is_support) && (
+          <div className="mx-4">
+            <button
+              onClick={() => navigate('/support')}
+              className="w-full card p-4 flex items-center gap-4 animate-slide-up"
+              style={{ border: '1.5px solid rgba(45, 212, 191, 0.45)' }}
+            >
+              <div className="icon-container" style={{ background: 'linear-gradient(135deg, #14b8a6, #0f766e)' }}>
+                <HelpCircle className="w-5 h-5 text-white" />
+              </div>
+              <div className="flex-1 text-left">
+                <p className="font-bold text-[15px]" style={{ color: '#14b8a6' }}>Open Support Desk</p>
+                <p className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>Answer customer chats and take over from the AI</p>
+              </div>
+              <ChevronRight className="w-4 h-4" style={{ color: '#14b8a6' }} />
+            </button>
+          </div>
+        )}
+
         {/* Admin */}
         {user?.is_admin && (
           <div className="mx-4">
