@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Heart, MessageCircle, Share2, Send } from 'lucide-react';
+import { ArrowLeft, Heart, MessageCircle, Share2, Send, Trash2 } from 'lucide-react';
 import { supabase, type Video } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
+import ConfirmDeleteModal from '../components/ConfirmDeleteModal';
 
 export default function VideoDetailPage() {
   const { videoId } = useParams();
@@ -13,6 +14,7 @@ export default function VideoDetailPage() {
   const [commentText, setCommentText] = useState('');
   const [isLiked, setIsLiked] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
     if (videoId) {
@@ -158,7 +160,14 @@ export default function VideoDetailPage() {
           <ArrowLeft className="w-5 h-5" style={{ color: 'var(--text-primary)' }} />
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>Post</h1>
+        {user && video && (user.id === video.user_id || (user as any).is_admin) && (
+          <button onClick={() => setConfirmDelete(true)} aria-label="Delete post" className="ml-auto w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(239,68,68,0.12)' }}>
+            <Trash2 className="w-5 h-5" style={{ color: '#ef4444' }} />
+          </button>
+        )}
       </div>
+
+      {confirmDelete && <ConfirmDeleteModal videoId={video.id} onClose={() => setConfirmDelete(false)} onDeleted={() => navigate(-1)} />}
 
       <div className="w-full aspect-[9/16] bg-black">
         {video.type === 'video' && video.video_url ? (

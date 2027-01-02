@@ -1,14 +1,16 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Settings, BadgeCheck, MapPin, Grid2x2 as Grid, ShoppingBag } from 'lucide-react';
+import { Settings, BadgeCheck, MapPin, Grid2x2 as Grid, ShoppingBag, Trash2 } from 'lucide-react';
 import { supabase, type User, type Video, type Product } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
+import ConfirmDeleteModal from '../components/ConfirmDeleteModal';
 import BottomNav from '../components/BottomNav';
 
 export default function ProfilePage() {
   const { userId } = useParams();
   const [profile, setProfile] = useState<User | null>(null);
   const [videos, setVideos] = useState<Video[]>([]);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [activeTab, setActiveTab] = useState<'videos' | 'products'>('videos');
   const [isFollowing, setIsFollowing] = useState(false);
@@ -224,9 +226,14 @@ export default function ProfilePage() {
               <div
                 key={video.id}
                 onClick={() => navigate(`/video/${video.id}`)}
-                className="aspect-[9/16] rounded-lg overflow-hidden cursor-pointer"
+                className="aspect-[9/16] rounded-lg overflow-hidden cursor-pointer relative"
                 style={{ backgroundColor: 'var(--bg-secondary)' }}
               >
+                {isOwnProfile && (
+                  <button onClick={(e) => { e.stopPropagation(); setDeleteId(video.id); }} aria-label="Delete post" style={{ position: 'absolute', top: 6, right: 6, zIndex: 2, width: 30, height: 30, borderRadius: 15, border: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Trash2 size={15} color="#fff" />
+                  </button>
+                )}
                 {video.thumbnail_url ? (
                   <img src={video.thumbnail_url} alt="" className="w-full h-full object-cover" />
                 ) : video.image_url ? (
@@ -262,6 +269,8 @@ export default function ProfilePage() {
           </div>
         )}
       </div>
+
+      {deleteId && <ConfirmDeleteModal videoId={deleteId} onClose={() => setDeleteId(null)} onDeleted={(id) => { setVideos((vs: any[]) => vs.filter((v) => v.id !== id)); setDeleteId(null); }} />}
 
       {isOwnProfile && <BottomNav />}
     </div>

@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Heart, MessageCircle, Share2, ShoppingBag, Send, X, Bookmark } from 'lucide-react';
+import { Heart, MessageCircle, Share2, ShoppingBag, Send, X, Bookmark, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { supabase, type Video } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
+import ConfirmDeleteModal from '../components/ConfirmDeleteModal';
 
 interface VideoFeedProps {
   mode: 'following' | 'for-you';
@@ -14,6 +15,7 @@ interface ScoredVideo extends Video {
 
 export default function VideoFeed({ mode }: VideoFeedProps) {
   const [videos, setVideos] = useState<ScoredVideo[]>([]);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
   const [showComments, setShowComments] = useState<string | null>(null);
   const [comments, setComments] = useState<any[]>([]);
   const [commentText, setCommentText] = useState('');
@@ -362,6 +364,11 @@ export default function VideoFeed({ mode }: VideoFeedProps) {
             </button>
 
             {/* Product tag */}
+            {user && (user.id === video.user_id || (user as any).is_admin) && (
+              <button onClick={() => setDeleteId(video.id)} aria-label="Delete post" className="flex flex-col items-center gap-1">
+                <Trash2 className="w-8 h-8 text-white drop-shadow-lg" />
+              </button>
+            )}
             {video.product_tags && video.product_tags.length > 0 && (
               <button
                 onClick={() => { const pid = video.product_tags?.[0]; if (pid) navigate(`/product/${pid}`); }}
@@ -457,6 +464,7 @@ export default function VideoFeed({ mode }: VideoFeedProps) {
           )}
         </div>
       ))}
+      {deleteId && <ConfirmDeleteModal videoId={deleteId} onClose={() => setDeleteId(null)} onDeleted={(id) => { setVideos((vs: any[]) => vs.filter((v) => v.id !== id)); setDeleteId(null); }} />}
     </div>
   );
 }
